@@ -1,0 +1,2394 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="aurora">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DATA VAULT — Company Record System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --pink-50:#fff0f6;--pink-100:#ffd6e7;--pink-200:#ffadd2;--pink-300:#ff85c2;
+  --pink-400:#f759ab;--pink-500:#eb2f96;--pink-600:#c41d7f;--pink-700:#9e1068;
+  --pink-800:#780650;--pink-900:#520339;
+  --rose-50:#fff1f2;--rose-100:#ffe4e6;--rose-300:#fda4af;--rose-400:#fb7185;
+  --rose-500:#f43f5e;--rose-600:#e11d48;
+  --fuchsia-400:#e879f9;--fuchsia-500:#d946ef;--fuchsia-600:#c026d3;
+}
+ 
+[data-theme="aurora"]{
+  --bg-base:#0b0f1a;
+  --bg-surface:#10182a;
+  --bg-card:#141f36;
+  --bg-card2:#182544;
+  --bg-glass:rgba(20,30,60,0.6);
+  --bg-input:rgba(255,255,255,0.05);
+  --border:rgba(120,200,255,0.12);
+  --border-strong:rgba(120,200,255,0.25);
+  --text-primary:#e6f7ff;
+  --text-secondary:#9ecbff;
+  --text-muted:#6b9ac4;
+  --accent:#38bdf8;
+  --accent2:#818cf8;
+  --accent3:#22c55e;
+  --accent-glow:rgba(56,189,248,0.15);
+  --accent-glow2:rgba(129,140,248,0.15);
+  --nav-bg:rgba(11,15,26,0.85);
+  --shadow-card:0 4px 32px rgba(56,189,248,0.08);
+  --gradient-hero:
+    radial-gradient(circle at 20% 30%, rgba(56,189,248,0.25), transparent 60%),
+    radial-gradient(circle at 80% 70%, rgba(129,140,248,0.25), transparent 60%),
+    radial-gradient(circle at 50% 100%, rgba(34,197,94,0.15), transparent 60%);
+  --gradient-mesh:linear-gradient(135deg,#0b0f1a,#10182a,#141f36);
+  --stat-up:#4ade80;
+  --stat-dn:#f87171;
+}
+ 
+[data-theme="corporate"]{
+  --accent:#2563eb;
+  --accent2:#1e40af;
+  --bg-base:#0f172a;
+  --text-primary:#e2e8f0;
+}
+ 
+[data-theme="minimal"]{
+  --bg-base:#ffffff;
+  --bg-card:#f8fafc;
+  --text-primary:#0f172a;
+  --accent:#6366f1;
+}
+ 
+[data-theme="neon"]{
+  --bg-base:#050505;
+  --accent:#00ffcc;
+  --accent2:#ff00ff;
+  --text-primary:#eaffff;
+}
+ 
+[data-theme="glass"]{
+  --bg-base:#0f172a;
+  --bg-card:rgba(255,255,255,0.08);
+  --bg-glass:rgba(255,255,255,0.1);
+  backdrop-filter:blur(20px);
+}
+ 
+[data-theme="mono"]{
+  --bg-base:#111;
+  --bg-card:#1a1a1a;
+  --text-primary:#eee;
+  --accent:#888;
+}
+ 
+[data-theme="dark"]{
+  --bg-base:#0d0a0f;--bg-surface:#130e18;--bg-card:#1a1222;--bg-card2:#201629;
+  --bg-glass:rgba(26,18,34,0.7);--bg-input:rgba(255,255,255,0.06);
+  --border:rgba(255,133,194,0.12);--border-strong:rgba(255,133,194,0.22);
+  --text-primary:#f5e8f0;--text-secondary:#c9a8c0;--text-muted:#8a6880;
+  --accent:#f759ab;--accent2:#d946ef;--accent3:#e11d48;
+  --accent-glow:rgba(247,89,171,0.18);--accent-glow2:rgba(217,70,239,0.15);
+  --nav-bg:rgba(13,10,15,0.92);
+  --shadow-card:0 4px 32px rgba(247,89,171,0.08);
+  --gradient-hero:radial-gradient(ellipse 80% 60% at 60% -10%, rgba(217,70,239,0.22) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 40% at 10% 80%, rgba(247,89,171,0.14) 0%, transparent 55%),
+    radial-gradient(ellipse 40% 30% at 90% 90%, rgba(225,29,72,0.1) 0%, transparent 50%);
+  --gradient-mesh:conic-gradient(from 180deg at 50% 50%, #0d0a0f 0deg, #130e18 60deg, #1a1222 120deg, #130e18 180deg, #0d0a0f 240deg, #130e18 300deg, #0d0a0f 360deg);
+  --stat-up:#4ade80;--stat-dn:#f87171;
+}
+[data-theme="light"]{
+  --bg-base:#fdf8fb;--bg-surface:#f7eef5;--bg-card:#ffffff;--bg-card2:#fef0f8;
+  --bg-glass:rgba(255,255,255,0.82);--bg-input:rgba(0,0,0,0.04);
+  --border:rgba(196,29,127,0.12);--border-strong:rgba(196,29,127,0.22);
+  --text-primary:#1a0a14;--text-secondary:#6b2a52;--text-muted:#b06090;
+  --accent:#c41d7f;--accent2:#9e1068;--accent3:#e11d48;
+  --accent-glow:rgba(196,29,127,0.1);--accent-glow2:rgba(158,16,104,0.08);
+  --nav-bg:rgba(253,248,251,0.92);
+  --shadow-card:0 4px 32px rgba(196,29,127,0.07);
+  --gradient-hero:radial-gradient(ellipse 70% 50% at 60% -5%, rgba(247,89,171,0.14) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 40% at 5% 90%, rgba(196,29,127,0.09) 0%, transparent 55%);
+  --gradient-mesh:none;
+  --stat-up:#16a34a;--stat-dn:#dc2626;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg-base);color:var(--text-primary);min-height:100vh;overflow-x:hidden;transition:background .4s,color .4s;}
+h1,h2,h3,h4,h5{font-family:'Syne',sans-serif;}
+ 
+/* NOISE + MESH LAYER */
+body::before{
+  content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:var(--gradient-hero);
+}
+[data-theme="dark"] body::after{
+  content:'';position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.035;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:256px 256px;
+}
+ 
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  background:var(--nav-bg);backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 2rem;height:64px;transition:background .4s;
+}
+.nav-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.2rem;letter-spacing:-.02em;color:var(--text-primary);display:flex;align-items:center;gap:.5rem;}
+.nav-logo span{color:var(--accent);}
+.nav-links{display:flex;align-items:center;gap:1.5rem;}
+.nav-link{font-size:.85rem;font-weight:500;color:var(--text-secondary);cursor:pointer;padding:.4rem .75rem;border-radius:8px;transition:all .2s;border:none;background:none;font-family:'DM Sans',sans-serif;}
+.nav-link:hover,.nav-link.active{color:var(--accent);background:var(--accent-glow);}
+.nav-right{display:flex;align-items:center;gap:1rem;}
+.theme-btn{width:36px;height:36px;border-radius:50%;border:1px solid var(--border-strong);background:var(--bg-card);color:var(--text-secondary);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1rem;transition:all .25s;}
+.theme-btn:hover{color:var(--accent);border-color:var(--accent);}
+.btn{display:inline-flex;align-items:center;gap:.4rem;padding:.5rem 1.1rem;border-radius:10px;font-size:.85rem;font-weight:500;font-family:'DM Sans',sans-serif;cursor:pointer;transition:all .22s;border:none;}
+.btn-primary{background:var(--accent);color:#fff;}
+.btn-primary:hover{filter:brightness(1.1);transform:translateY(-1px);}
+.btn-ghost{background:transparent;border:1px solid var(--border-strong);color:var(--text-secondary);}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-glow);}
+.btn-sm{padding:.35rem .8rem;font-size:.78rem;}
+.btn-danger{background:var(--accent3);color:#fff;}
+.btn-danger:hover{filter:brightness(1.1);}
+ 
+/* SIDEBAR */
+.layout{display:flex;padding-top:64px;min-height:100vh;position:relative;z-index:1;}
+.sidebar{
+  width:240px;min-width:240px;padding:1.5rem 1rem;
+  border-right:1px solid var(--border);position:fixed;
+  top:64px;bottom:0;overflow-y:auto;background:var(--bg-surface);
+  transition:transform .3s, background .4s;
+}
+.sidebar-section{margin-bottom:1.5rem;}
+.sidebar-label{font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted);padding:.5rem .75rem;margin-bottom:.25rem;}
+.sidebar-item{
+  display:flex;align-items:center;gap:.65rem;padding:.55rem .75rem;
+  border-radius:10px;cursor:pointer;color:var(--text-secondary);
+  font-size:.875rem;font-weight:400;transition:all .18s;border:none;
+  background:none;width:100%;text-align:left;font-family:'DM Sans',sans-serif;
+}
+.sidebar-item:hover{background:var(--accent-glow);color:var(--accent);}
+.sidebar-item.active{background:var(--accent-glow);color:var(--accent);font-weight:500;}
+.sidebar-item .icon{font-size:1rem;width:20px;text-align:center;}
+.sidebar-badge{margin-left:auto;background:var(--accent);color:#fff;font-size:.65rem;font-weight:700;padding:.1rem .4rem;border-radius:99px;}
+ 
+/* MAIN CONTENT */
+.main{margin-left:240px;flex:1;padding:2rem;transition:margin .3s;}
+.page{display:none;animation:fadeIn .3s ease;}
+.page.active{display:block;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+ 
+/* PAGE HEADER */
+.page-header{margin-bottom:2rem;}
+.page-title{font-size:1.8rem;font-weight:800;letter-spacing:-.03em;margin-bottom:.25rem;}
+.page-subtitle{font-size:.9rem;color:var(--text-muted);}
+.page-actions{display:flex;gap:.75rem;align-items:center;margin-top:1rem;}
+ 
+/* STAT CARDS */
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;margin-bottom:2rem;}
+.stat-card{
+  background:var(--bg-card);border:1px solid var(--border);
+  border-radius:16px;padding:1.25rem 1.5rem;
+  box-shadow:var(--shadow-card);transition:border-color .2s,transform .2s;position:relative;overflow:hidden;
+}
+.stat-card::before{
+  content:'';position:absolute;top:0;right:0;width:100px;height:100px;
+  border-radius:50%;background:var(--accent-glow);transform:translate(30%,-30%);pointer-events:none;
+}
+.stat-card:hover{border-color:var(--border-strong);transform:translateY(-2px);}
+.stat-label{font-size:.75rem;font-weight:500;color:var(--text-muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:.5rem;}
+.stat-value{font-family:'Syne',sans-serif;font-size:1.8rem;font-weight:800;color:var(--text-primary);}
+.stat-change{font-size:.75rem;margin-top:.3rem;}
+.stat-change.up{color:var(--stat-up);}
+.stat-change.dn{color:var(--stat-dn);}
+.stat-icon{position:absolute;top:1.25rem;right:1.5rem;font-size:1.4rem;opacity:.5;}
+ 
+/* CARDS */
+.card{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:1.5rem;box-shadow:var(--shadow-card);transition:border-color .2s;}
+.card-title{font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;margin-bottom:1rem;color:var(--text-primary);}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:1.25rem;}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;}
+ 
+/* TABLES */
+.table-wrap{overflow-x:auto;border-radius:12px;border:1px solid var(--border);}
+table{width:100%;border-collapse:collapse;font-size:.85rem;}
+thead th{background:var(--bg-card2);padding:.85rem 1rem;text-align:left;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--text-muted);white-space:nowrap;border-bottom:1px solid var(--border);}
+tbody td{padding:.85rem 1rem;border-bottom:1px solid var(--border);color:var(--text-secondary);vertical-align:middle;}
+tbody tr:last-child td{border-bottom:none;}
+tbody tr{transition:background .15s;}
+tbody tr:hover{background:var(--accent-glow);}
+ 
+/* BADGES */
+.badge{display:inline-flex;align-items:center;gap:.3rem;padding:.22rem .6rem;border-radius:99px;font-size:.72rem;font-weight:600;letter-spacing:.02em;}
+.badge-green{background:rgba(74,222,128,.12);color:#4ade80;}
+.badge-pink{background:rgba(247,89,171,.15);color:var(--accent);}
+.badge-blue{background:rgba(96,165,250,.13);color:#60a5fa;}
+.badge-amber{background:rgba(251,191,36,.13);color:#fbbf24;}
+.badge-red{background:rgba(248,113,113,.13);color:#f87171;}
+.badge-purple{background:rgba(167,139,250,.13);color:#a78bfa;}
+.badge-muted{background:var(--bg-input);color:var(--text-muted);}
+[data-theme="light"] .badge-green{background:rgba(22,163,74,.1);color:#15803d;}
+[data-theme="light"] .badge-pink{background:rgba(196,29,127,.1);color:var(--accent);}
+[data-theme="light"] .badge-blue{background:rgba(37,99,235,.1);color:#1d4ed8;}
+[data-theme="light"] .badge-amber{background:rgba(180,83,9,.1);color:#b45309;}
+[data-theme="light"] .badge-red{background:rgba(185,28,28,.1);color:#b91c1c;}
+[data-theme="light"] .badge-purple{background:rgba(109,40,217,.1);color:#6d28d9;}
+ 
+/* AVATAR */
+.avatar{width:36px;height:36px;border-radius:50%;background:var(--accent-glow);border:1.5px solid var(--border-strong);display:inline-flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:700;color:var(--accent);flex-shrink:0;}
+.avatar-sm{width:28px;height:28px;font-size:.65rem;}
+.avatar-lg{width:52px;height:52px;font-size:1rem;}
+ 
+/* FORMS */
+.form-group{margin-bottom:1.25rem;}
+.form-label{display:block;font-size:.8rem;font-weight:500;color:var(--text-secondary);margin-bottom:.4rem;}
+.form-input,.form-select,.form-textarea{
+  width:100%;padding:.65rem .9rem;border-radius:10px;
+  background:var(--bg-input);border:1px solid var(--border);
+  color:var(--text-primary);font-family:'DM Sans',sans-serif;font-size:.875rem;
+  transition:border-color .2s,box-shadow .2s;outline:none;
+}
+.form-input:focus,.form-select:focus,.form-textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-glow);}
+.form-textarea{resize:vertical;min-height:90px;}
+.form-select{cursor:pointer;}
+[data-theme="dark"] .form-select option{background:#1a1222;}
+ 
+/* MODAL */
+.modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(4px);z-index:2000;display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:all .25s;}
+.modal-backdrop.open{opacity:1;visibility:visible;}
+.modal{background:var(--bg-card);border:1px solid var(--border-strong);border-radius:20px;padding:2rem;width:90%;max-width:540px;max-height:85vh;overflow-y:auto;transform:scale(.94);transition:transform .25s;}
+.modal-backdrop.open .modal{transform:scale(1);}
+.modal-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem;}
+.modal-title{font-family:'Syne',sans-serif;font-size:1.15rem;font-weight:700;}
+.modal-close{width:30px;height:30px;border-radius:50%;border:1px solid var(--border);background:var(--bg-input);color:var(--text-muted);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:.9rem;transition:all .2s;}
+.modal-close:hover{color:var(--accent3);border-color:var(--accent3);}
+ 
+/* SEARCH BAR */
+.search-bar{display:flex;align-items:center;gap:.5rem;background:var(--bg-input);border:1px solid var(--border);border-radius:10px;padding:.5rem .9rem;width:280px;}
+.search-bar input{background:none;border:none;outline:none;color:var(--text-primary);font-family:'DM Sans',sans-serif;font-size:.875rem;flex:1;}
+.search-bar input::placeholder{color:var(--text-muted);}
+ 
+/* TABS */
+.tabs{display:flex;gap:.25rem;background:var(--bg-card2);border-radius:12px;padding:.3rem;margin-bottom:1.5rem;border:1px solid var(--border);}
+.tab{padding:.45rem 1rem;border-radius:8px;font-size:.825rem;font-weight:500;cursor:pointer;color:var(--text-muted);transition:all .2s;border:none;background:none;font-family:'DM Sans',sans-serif;}
+.tab.active{background:var(--accent);color:#fff;}
+.tab:hover:not(.active){color:var(--text-secondary);background:var(--accent-glow);}
+ 
+/* PROGRESS BAR */
+.progress{height:6px;background:var(--bg-input);border-radius:99px;overflow:hidden;}
+.progress-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .5s ease;}
+ 
+/* SPARKLINE SVG */
+.sparkline{width:100%;height:48px;}
+ 
+/* HERO on Dashboard */
+.dashboard-hero{
+  background:var(--bg-card);border:1px solid var(--border);border-radius:20px;
+  padding:2rem 2rem 1.5rem;margin-bottom:2rem;position:relative;overflow:hidden;
+}
+.dashboard-hero::before{
+  content:'';position:absolute;top:-60px;right:-60px;
+  width:240px;height:240px;border-radius:50%;
+  background:radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+  pointer-events:none;
+}
+.dashboard-hero::after{
+  content:'';position:absolute;bottom:-40px;right:160px;
+  width:160px;height:160px;border-radius:50%;
+  background:radial-gradient(circle, var(--accent-glow2) 0%, transparent 70%);
+  pointer-events:none;
+}
+.hero-greeting{font-family:'Syne',sans-serif;font-size:1.6rem;font-weight:800;letter-spacing:-.03em;}
+.hero-greeting em{color:var(--accent);font-style:normal;}
+.hero-sub{font-size:.9rem;color:var(--text-muted);margin-top:.3rem;}
+.hero-date{font-size:.8rem;color:var(--text-muted);margin-top:.5rem;display:flex;align-items:center;gap:.4rem;}
+ 
+/* CHART BARS */
+.bar-chart{display:flex;align-items:flex-end;gap:6px;height:80px;padding:0 .25rem;}
+.bar{flex:1;border-radius:4px 4px 0 0;background:var(--accent);opacity:.7;transition:opacity .2s,height .5s ease;}
+.bar:hover{opacity:1;}
+.bar-label{font-size:.65rem;color:var(--text-muted);text-align:center;margin-top:.25rem;}
+ 
+/* LOGIN PAGE */
+.login-page{min-height:100vh;display:flex;align-items:center;justify-content:center;position:relative;z-index:1;}
+.login-card{
+  background:var(--bg-card);border:1px solid var(--border-strong);
+  border-radius:24px;padding:2.5rem;width:420px;max-width:95vw;
+  box-shadow:0 20px 80px rgba(247,89,171,.12);
+}
+.login-logo{text-align:center;margin-bottom:2rem;}
+.login-logo h1{font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:800;letter-spacing:-.03em;}
+.login-logo h1 span{color:var(--accent);}
+.login-logo p{font-size:.8rem;color:var(--text-muted);margin-top:.3rem;}
+.login-divider{text-align:center;color:var(--text-muted);font-size:.78rem;margin:1rem 0;position:relative;}
+.login-divider::before,.login-divider::after{content:'';position:absolute;top:50%;width:42%;height:1px;background:var(--border);}
+.login-divider::before{left:0;}.login-divider::after{right:0;}
+ 
+/* DONATION CARDS */
+.campaign-card{
+  background:var(--bg-card);border:1px solid var(--border);border-radius:16px;
+  overflow:hidden;transition:all .2s;
+}
+.campaign-card:hover{border-color:var(--border-strong);transform:translateY(-3px);box-shadow:0 12px 40px var(--accent-glow);}
+.campaign-img{height:120px;background:linear-gradient(135deg,var(--accent) 0%,var(--accent2) 100%);display:flex;align-items:center;justify-content:center;font-size:2.5rem;}
+.campaign-body{padding:1.25rem;}
+.campaign-title{font-family:'Syne',sans-serif;font-size:.95rem;font-weight:700;margin-bottom:.4rem;}
+.campaign-desc{font-size:.8rem;color:var(--text-muted);line-height:1.6;margin-bottom:1rem;}
+.campaign-meta{display:flex;justify-content:space-between;align-items:center;font-size:.78rem;color:var(--text-muted);margin-top:.75rem;}
+ 
+/* NOTIFICATION DOT */
+.notif-dot{width:8px;height:8px;border-radius:50%;background:var(--accent);display:inline-block;animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.6;transform:scale(.85)}}
+ 
+/* SCROLLBAR */
+::-webkit-scrollbar{width:5px;height:5px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:var(--border-strong);border-radius:99px;}
+::-webkit-scrollbar-thumb:hover{background:var(--accent);}
+ 
+/* RESPONSIVE */
+@media(max-width:768px){
+  .sidebar{transform:translateX(-100%);}
+  .sidebar.open{transform:translateX(0);z-index:900;}
+  .main{margin-left:0;}
+  .grid-2,.grid-3{grid-template-columns:1fr;}
+  .stats-grid{grid-template-columns:repeat(2,1fr);}
+}
+ 
+/* MICRO ANIMATIONS */
+@keyframes slideUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.animate-up{animation:slideUp .4s ease both;}
+.delay-1{animation-delay:.05s}.delay-2{animation-delay:.1s}.delay-3{animation-delay:.15s}.delay-4{animation-delay:.2s}
+ 
+/* TOAST */
+.toast-container{position:fixed;bottom:1.5rem;right:1.5rem;z-index:5000;display:flex;flex-direction:column;gap:.5rem;}
+.toast{background:var(--bg-card);border:1px solid var(--border-strong);border-radius:12px;padding:.85rem 1.25rem;font-size:.85rem;color:var(--text-primary);box-shadow:0 8px 32px rgba(0,0,0,.2);animation:toastIn .3s ease;max-width:300px;display:flex;align-items:center;gap:.6rem;}
+@keyframes toastIn{from{opacity:0;transform:translateX(20px)}to{opacity:1;transform:translateX(0)}}
+.toast.success{border-left:3px solid var(--stat-up);}
+.toast.error{border-left:3px solid var(--stat-dn);}
+.toast.info{border-left:3px solid var(--accent);}
+ 
+/* RING CHART */
+.ring-wrap{position:relative;display:inline-block;}
+.ring-label{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Syne',sans-serif;}
+</style>
+</head>
+<body>
+ 
+<!-- LOGIN PAGE -->
+<div class="login-page" id="loginPage">
+  <div class="login-card animate-up">
+    <div class="login-logo">
+      <h1>Nexus <span>HRMS</span></h1>
+      <p>Company Record Database Management System</p>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Email Address</label>
+      <input class="form-input" type="email" id="loginEmail" placeholder="admin@company.com" value="admin@company.com">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Password</label>
+      <input class="form-input" type="password" id="loginPass" placeholder="Enter password" value="••••••••">
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.25rem;">
+      <label style="display:flex;align-items:center;gap:.4rem;font-size:.82rem;color:var(--text-muted);cursor:pointer;">
+        <input type="checkbox" checked style="accent-color:var(--accent);"> Remember me
+      </label>
+      <span style="font-size:.82rem;color:var(--accent);cursor:pointer;">Forgot password?</span>
+    </div>
+    <button class="btn btn-primary" style="width:100%;justify-content:center;padding:.75rem;" onclick="doLogin()">Sign In to Dashboard</button>
+    <div class="login-divider">or sign in with</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:.75rem;">
+      <button class="btn btn-ghost" style="justify-content:center;" onclick="doLogin()">🔑 SSO Login</button>
+      <button class="btn btn-ghost" style="justify-content:center;" onclick="doLogin()">🪪 LDAP</button>
+    </div>
+    <div style="text-align:center;margin-top:1.25rem;">
+      <span style="font-size:.78rem;color:var(--text-muted);">Demo: use any credentials → </span>
+      <span style="font-size:.78rem;color:var(--accent);cursor:pointer;" onclick="doLogin()">Quick Access</span>
+    </div>
+    <div style="text-align:right;margin-top:1rem;">
+      <button class="theme-btn" onclick="toggleTheme()" style="margin-left:auto;">🌙</button>
+    </div>
+  </div>
+</div>
+ 
+<!-- MAIN APP -->
+<div id="app" style="display:none;">
+ 
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <span style="font-size:1.3rem;">⬡</span> Nexus<span>HRMS</span>
+  </div>
+  <div class="nav-links" id="navLinks">
+    <button class="nav-link active" onclick="showPage('dashboard',this)">Dashboard</button>
+    <button class="nav-link" onclick="showPage('employees',this)">Employees</button>
+    <button class="nav-link" onclick="showPage('donations',this)">Donations</button>
+    <button class="nav-link" onclick="showPage('campaigns',this)">Campaigns</button>
+    <button class="nav-link" onclick="showPage('reports',this)">Reports</button>
+  </div>
+  <div class="nav-right">
+    <div style="position:relative;">
+      <button class="theme-btn" onclick="openModal('notifModal')" title="Notifications">🔔</button>
+      <span class="notif-dot" style="position:absolute;top:2px;right:2px;"></span>
+    </div>
+    
+<div style="position:relative;">
+  <button class="theme-btn" onclick="toggleThemeMenu()">🎨</button>
+  <div id="themeMenu" style="
+    position:absolute;
+    right:0;
+    top:45px;
+    background:var(--bg-card);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:.5rem;
+    display:none;
+    flex-direction:column;
+    gap:.3rem;
+    min-width:160px;
+    z-index:2000;
+  ">
+    <button class="nav-link" onclick="setTheme('aurora')">Aurora</button>
+    <button class="nav-link" onclick="setTheme('dark')">Dark Modern</button>
+    <button class="nav-link" onclick="setTheme('corporate')">Corporate Blue</button>
+    <button class="nav-link" onclick="setTheme('minimal')">Minimal Light</button>
+    <button class="nav-link" onclick="setTheme('neon')">Retro Neon</button>
+    <button class="nav-link" onclick="setTheme('glass')">Glassmorphism</button>
+    <button class="nav-link" onclick="setTheme('mono')">Monochrome</button>
+  </div>
+</div>
+ 
+    <div style="display:flex;align-items:center;gap:.6rem;cursor:pointer;" onclick="openModal('profileModal')">
+      <div class="avatar" style="background:var(--accent);color:#fff;">JB</div>
+      <span style="font-size:.82rem;font-weight:500;color:var(--text-secondary);">James Borg</span>
+    </div>
+    <button class="btn btn-ghost btn-sm" onclick="doLogout()">Sign Out</button>
+  </div>
+</nav>
+ 
+<div class="layout">
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-section">
+    <div class="sidebar-label">Overview</div>
+    <button class="sidebar-item active" onclick="showPage('dashboard',null,this)"><span class="icon">🏠</span>Dashboard</button>
+    <button class="sidebar-item" onclick="showPage('analytics',null,this)"><span class="icon">📊</span>Analytics</button>
+    <button class="sidebar-item" onclick="showPage('reports',null,this)"><span class="icon">📋</span>Reports</button>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-label">HR Management</div>
+    <button class="sidebar-item" onclick="showPage('employees',null,this)"><span class="icon">👥</span>Employees</button>
+    <button class="sidebar-item" onclick="showPage('departments',null,this)"><span class="icon">🏢</span>Departments</button>
+    <button class="sidebar-item" onclick="showPage('attendance',null,this)"><span class="icon">📅</span>Attendance</button>
+    <button class="sidebar-item" onclick="showPage('leave',null,this)"><span class="icon">🌴</span>Leave Requests <span class="sidebar-badge">3</span></button>
+    <button class="sidebar-item" onclick="showPage('payroll',null,this)"><span class="icon">💰</span>Payroll</button>
+    <button class="sidebar-item" onclick="showPage('performance',null,this)"><span class="icon">⭐</span>Performance</button>
+    <button class="sidebar-item" onclick="showPage('training',null,this)"><span class="icon">🎓</span>Training</button>
+    <button class="sidebar-item" onclick="showPage('assets',null,this)"><span class="icon">💻</span>Assets</button>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-label">Finance & Giving</div>
+    <button class="sidebar-item" onclick="showPage('donations',null,this)"><span class="icon">💝</span>Donations</button>
+    <button class="sidebar-item" onclick="showPage('campaigns',null,this)"><span class="icon">🎯</span>Campaigns</button>
+    <button class="sidebar-item" onclick="showPage('projects',null,this)"><span class="icon">🚀</span>Projects</button>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-label">System</div>
+    <button class="sidebar-item" onclick="openModal('settingsModal')"><span class="icon">⚙️</span>Settings</button>
+    <button class="sidebar-item" onclick="openModal('auditModal')"><span class="icon">🔍</span>Audit Log</button>
+  </div>
+</aside>
+ 
+<!-- PAGES -->
+<main class="main">
+ 
+<!-- ===== DASHBOARD ===== -->
+<div class="page active" id="page-dashboard">
+  <div class="dashboard-hero animate-up">
+    <div class="hero-greeting"><span id="greetingText">Good Morning</span>, <em>James</em> 👋</div>
+    <div class="hero-sub">Here's your company overview for today</div>
+    <div class="hero-date">📅 <span id="heroDate"></span> &nbsp;·&nbsp; <span class="notif-dot"></span>&nbsp; 3 pending approvals</div>
+  </div>
+ 
+  <div class="stats-grid">
+    <div class="stat-card animate-up delay-1">
+      <div class="stat-label">Total Employees</div>
+      <div class="stat-value">30</div>
+      <div class="stat-change up">↑ 4 hired this quarter</div>
+      <div class="stat-icon">👥</div>
+    </div>
+    <div class="stat-card animate-up delay-2">
+      <div class="stat-label">Monthly Payroll</div>
+      <div class="stat-value">₹22.4L</div>
+      <div class="stat-change up">↑ 6.2% vs last month</div>
+      <div class="stat-icon">💰</div>
+    </div>
+    <div class="stat-card animate-up delay-3">
+      <div class="stat-label">Active Projects</div>
+      <div class="stat-value">10</div>
+      <div class="stat-change up">↑ 2 launched this month</div>
+      <div class="stat-icon">🚀</div>
+    </div>
+    <div class="stat-card animate-up delay-4">
+      <div class="stat-label">Donations Raised</div>
+      <div class="stat-value">₹8.6L</div>
+      <div class="stat-change up">↑ 18% vs last quarter</div>
+      <div class="stat-icon">💝</div>
+    </div>
+    <div class="stat-card animate-up delay-1">
+      <div class="stat-label">Open Leave Req.</div>
+      <div class="stat-value">3</div>
+      <div class="stat-change dn">↓ Action needed</div>
+      <div class="stat-icon">🌴</div>
+    </div>
+    <div class="stat-card animate-up delay-2">
+      <div class="stat-label">Training Complete</div>
+      <div class="stat-value">82%</div>
+      <div class="stat-change up">↑ 5pts this month</div>
+      <div class="stat-icon">🎓</div>
+    </div>
+    <div class="stat-card animate-up delay-3">
+      <div class="stat-label">Avg Performance</div>
+      <div class="stat-value">7.8</div>
+      <div class="stat-change up">↑ 0.3 vs last review</div>
+      <div class="stat-icon">⭐</div>
+    </div>
+    <div class="stat-card animate-up delay-4">
+      <div class="stat-label">Assets Managed</div>
+      <div class="stat-value">20</div>
+      <div class="stat-change dn">↓ 2 expiring soon</div>
+      <div class="stat-icon">💻</div>
+    </div>
+  </div>
+ 
+  <div class="grid-2" style="margin-bottom:1.25rem;">
+    <div class="card">
+      <div class="card-title">Department Headcount</div>
+      <div id="deptChart"></div>
+    </div>
+    <div class="card">
+      <div class="card-title">Monthly Salary Trend (2024)</div>
+      <div class="bar-chart" id="salaryChart"></div>
+      <div style="display:flex;gap:4px;margin-top:4px;" id="salaryLabels"></div>
+    </div>
+  </div>
+ 
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title">Recent Activity</div>
+      <div id="recentActivity"></div>
+    </div>
+    <div class="card">
+      <div class="card-title">Top Performers — 2023 Annual</div>
+      <div id="topPerformers"></div>
+    </div>
+  </div>
+</div>
+ 
+<!-- ===== EMPLOYEES ===== -->
+<div class="page" id="page-employees">
+  <div class="page-header">
+    <div class="page-title">Employee Directory</div>
+    <div class="page-subtitle">30 employees across 10 departments</div>
+    <div class="page-actions">
+      <div class="search-bar">
+        <span style="color:var(--text-muted);">🔍</span>
+        <input type="text" placeholder="Search employees..." id="empSearch" oninput="filterEmployees()">
+      </div>
+      <select class="form-select" style="width:160px;" id="deptFilter" onchange="filterEmployees()">
+        <option value="">All Departments</option>
+        <option>Engineering</option><option>Human Resources</option><option>Finance</option>
+        <option>Marketing</option><option>Operations</option><option>Research & Development</option>
+        <option>Sales</option><option>IT Support</option><option>Legal & Compliance</option>
+        <option>Customer Success</option>
+      </select>
+      <button class="btn btn-primary" onclick="openAddModal('addEmpModal')">＋ Add Employee</button>
+    </div>
+  </div>
+  <div class="table-wrap">
+    <table id="empTable">
+      <thead>
+        <tr>
+          <th>Employee</th><th>Job Title</th><th>Department</th><th>Band</th>
+          <th>Status</th><th>Location</th><th>Net Salary</th><th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="empTableBody"></tbody>
+    </table>
+  </div>
+</div>
+ 
+<!-- ===== DEPARTMENTS ===== -->
+<div class="page" id="page-departments">
+  <div class="page-header">
+    <div class="page-title">Departments</div>
+    <div class="page-subtitle">10 departments — budget overview</div>
+  </div>
+  <div id="deptCards" class="grid-2"></div>
+</div>
+ 
+<!-- ===== PAYROLL ===== -->
+<div class="page" id="page-payroll">
+  <div class="page-header">
+    <div class="page-title">Payroll Management</div>
+    <div class="page-subtitle">Salary records and compensation</div>
+    <div class="page-actions">
+      <button class="btn btn-primary" onclick="openModal('raiseSalaryModal')">📈 Raise Salary</button>
+      <button class="btn btn-ghost" onclick="showToast('Payroll report exported!','success')">⬇ Export</button>
+    </div>
+  </div>
+  <div class="stats-grid" style="grid-template-columns:repeat(4,1fr);margin-bottom:1.5rem;">
+    <div class="stat-card"><div class="stat-label">Total Monthly Payroll</div><div class="stat-value">₹22.4L</div></div>
+    <div class="stat-card"><div class="stat-label">Highest Salary</div><div class="stat-value">₹3.2L</div></div>
+    <div class="stat-card"><div class="stat-label">Avg Net Salary</div><div class="stat-value">₹74.8K</div></div>
+    <div class="stat-card"><div class="stat-label">Annual Payroll</div><div class="stat-value">₹2.7Cr</div></div>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Employee</th><th>Department</th><th>Basic</th><th>HRA</th><th>DA</th><th>Bonus</th><th>Deductions</th><th>Net Salary</th><th>Rank</th></tr></thead>
+      <tbody id="payrollBody"></tbody>
+    </table>
+  </div>
+</div>
+ 
+<!-- ===== LEAVE ===== -->
+<div class="page" id="page-leave">
+  <div class="page-header">
+    <div class="page-title">Leave Requests</div>
+    <div class="page-subtitle">Manage employee time-off requests</div>
+    <div class="page-actions">
+      <button class="btn btn-primary" onclick="openAddModal('applyLeaveModal')">＋ Apply Leave</button>
+    </div>
+  </div>
+  <div class="tabs">
+    <button class="tab active" onclick="filterLeave('all',this)">All Requests</button>
+    <button class="tab" onclick="filterLeave('Pending',this)">Pending <span class="sidebar-badge" style="background:var(--amber,#fbbf24);color:#000;">3</span></button>
+    <button class="tab" onclick="filterLeave('Approved',this)">Approved</button>
+    <button class="tab" onclick="filterLeave('Rejected',this)">Rejected</button>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Employee</th><th>Type</th><th>From</th><th>To</th><th>Days</th><th>Reason</th><th>Status</th><th>Actions</th></tr></thead>
+      <tbody id="leaveBody"></tbody>
+    </table>
+  </div>
+</div>
+ 
+<!-- ===== ATTENDANCE ===== -->
+<div class="page" id="page-attendance">
+  <div class="page-header">
+    <div class="page-title">Attendance — Sep 2024</div>
+    <div class="page-subtitle">Monthly attendance overview</div>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Employee</th><th>Days Tracked</th><th>Present</th><th>Absent</th><th>Half Days</th><th>Avg Hours/Day</th><th>Total Hours</th><th>Attendance %</th></tr></thead>
+      <tbody id="attendanceBody"></tbody>
+    </table>
+  </div>
+</div>
+ 
+<!-- ===== PERFORMANCE ===== -->
+<div class="page" id="page-performance">
+  <div class="page-header">
+    <div class="page-title">Performance Reviews</div>
+    <div class="page-subtitle">2023 Annual and 2024 H1 Reviews</div>
+    <div class="page-actions">
+      <button class="btn btn-primary" onclick="openAddModal('addReviewModal')">＋ Add Review</button>
+    </div>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Employee</th><th>Department</th><th>Period</th><th>Technical</th><th>Comm.</th><th>Teamwork</th><th>Leadership</th><th>Overall</th><th>Rating</th><th>Actions</th></tr></thead>
+      <tbody id="perfBody"></tbody>
+    </table>
+  </div>
+</div>
+ 
+<!-- ===== TRAINING ===== -->
+<div class="page" id="page-training">
+  <div class="page-header">
+    <div class="page-title">Training Programs</div>
+    <div class="page-subtitle">15 programs | Track completion and scores</div>
+    <div class="page-actions">
+      <button class="btn btn-primary" onclick="openAddModal('addTrainingModal')">＋ New Program</button>
+    </div>
+  </div>
+  <div id="trainingGrid" class="grid-2"></div>
+</div>
+ 
+<!-- ===== ASSETS ===== -->
+<div class="page" id="page-assets">
+  <div class="page-header">
+    <div class="page-title">Asset Management</div>
+    <div class="page-subtitle">Track company equipment and devices</div>
+    <div class="page-actions">
+      <button class="btn btn-primary" onclick="openAddModal('addAssetModal')">＋ Add Asset</button>
+    </div>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Asset</th><th>Type</th><th>Serial</th><th>Assigned To</th><th>Purchase Cost</th><th>Condition</th><th>Warranty Expiry</th><th>Status</th></tr></thead>
+      <tbody id="assetBody"></tbody>
+    </table>
+  </div>
+</div>
+ 
+<!-- ===== PROJECTS ===== -->
+<div class="page" id="page-projects">
+  <div class="page-header">
+    <div class="page-title">Projects</div>
+    <div class="page-subtitle">15 active and completed projects</div>
+  </div>
+  <div id="projectsGrid" class="grid-2"></div>
+</div>
+ 
+<!-- ===== DONATIONS ===== -->
+<div class="page" id="page-donations">
+  <div class="page-header">
+    <div class="page-title">Donation Management</div>
+    <div class="page-subtitle">Track all employee and corporate donations</div>
+    <div class="page-actions">
+      <button class="btn btn-primary" onclick="openAddModal('addDonationModal')">＋ Record Donation</button>
+      <button class="btn btn-ghost" onclick="showToast('Report exported!','success')">⬇ Export CSV</button>
+    </div>
+  </div>
+  <div class="stats-grid" style="grid-template-columns:repeat(4,1fr);margin-bottom:1.5rem;">
+    <div class="stat-card"><div class="stat-label">Total Raised (2024)</div><div class="stat-value">₹8.6L</div><div class="stat-change up">↑ 18% YoY</div></div>
+    <div class="stat-card"><div class="stat-label">Active Campaigns</div><div class="stat-value">4</div><div class="stat-change up">2 ending this month</div></div>
+    <div class="stat-card"><div class="stat-label">Unique Donors</div><div class="stat-value">24</div><div class="stat-change up">↑ 6 new this quarter</div></div>
+    <div class="stat-card"><div class="stat-label">Avg Donation</div><div class="stat-value">₹3,583</div><div class="stat-change up">↑ ₹250 vs last qtr</div></div>
+  </div>
+  <div class="grid-2" style="margin-bottom:1.5rem;">
+    <div class="card">
+      <div class="card-title">Donations by Month</div>
+      <div id="donationChart"></div>
+    </div>
+    <div class="card">
+      <div class="card-title">Campaign Progress</div>
+      <div id="campaignProgress"></div>
+    </div>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Donor</th><th>Amount</th><th>Campaign</th><th>Method</th><th>Date</th><th>Status</th><th>Receipt</th></tr></thead>
+      <tbody id="donationBody"></tbody>
+    </table>
+  </div>
+</div>
+ 
+<!-- ===== CAMPAIGNS ===== -->
+<div class="page" id="page-campaigns">
+  <div class="page-header">
+    <div class="page-title">Campaigns</div>
+    <div class="page-subtitle">Manage fundraising and giving campaigns</div>
+    <div class="page-actions">
+      <button class="btn btn-primary" onclick="openAddModal('addCampaignModal')">＋ New Campaign</button>
+    </div>
+  </div>
+  <div id="campaignsGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.25rem;"></div>
+</div>
+ 
+<!-- ===== REPORTS ===== -->
+<div class="page" id="page-reports">
+  <div class="page-header">
+    <div class="page-title">Reports & Analytics</div>
+    <div class="page-subtitle">Generate and export comprehensive reports</div>
+  </div>
+  <div class="grid-2" style="margin-bottom:1.5rem;">
+    <div class="card">
+      <div class="card-title">Quick Reports</div>
+      <div id="reportsList"></div>
+    </div>
+    <div class="card">
+      <div class="card-title">Department Budget vs Payroll</div>
+      <div id="budgetReport"></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title">Training Completion by Department</div>
+    <div id="trainingReport"></div>
+  </div>
+</div>
+ 
+<!-- ===== ANALYTICS ===== -->
+<div class="page" id="page-analytics">
+  <div class="page-header">
+    <div class="page-title">Analytics</div>
+    <div class="page-subtitle">Deep-dive workforce insights</div>
+  </div>
+  <div class="stats-grid" style="grid-template-columns:repeat(3,1fr);">
+    <div class="stat-card"><div class="stat-label">Gender Ratio M:F</div><div class="stat-value">17:13</div><div class="stat-change">57% Male · 43% Female</div></div>
+    <div class="stat-card"><div class="stat-label">Avg Tenure</div><div class="stat-value">5.3 yrs</div><div class="stat-change up">Retention improving</div></div>
+    <div class="stat-card"><div class="stat-label">Turnover Rate</div><div class="stat-value">4.2%</div><div class="stat-change up">↓ below industry avg</div></div>
+  </div>
+  <div class="grid-2" style="margin-top:1.25rem;">
+    <div class="card">
+      <div class="card-title">Band Distribution</div>
+      <div id="bandChart"></div>
+    </div>
+    <div class="card">
+      <div class="card-title">Employment Type Mix</div>
+      <div id="empTypeChart"></div>
+    </div>
+  </div>
+</div>
+ 
+</main>
+</div><!-- end layout -->
+</div><!-- end app -->
+ 
+<!-- MODALS -->
+<div class="modal-backdrop" id="addEmpModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">Add New Employee</div>
+      <button class="modal-close" onclick="closeModal('addEmpModal')">✕</button>
+    </div>
+    <input type="hidden" id="empEditId">
+    <div class="grid-2">
+      <div class="form-group"><label class="form-label">First Name</label><input id="empFirstName" class="form-input" placeholder="First name"></div>
+      <div class="form-group"><label class="form-label">Last Name</label><input id="empLastName" class="form-input" placeholder="Last name"></div>
+    </div>
+    <div class="form-group"><label class="form-label">Email</label><input id="empEmail" class="form-input" type="email" placeholder="email@company.com"></div>
+    <div class="grid-2">
+      <div class="form-group"><label class="form-label">Department</label>
+        <select id="empDept" class="form-select"><option>Engineering</option><option>Human Resources</option><option>Finance</option><option>Marketing</option><option>Operations</option><option>Research & Development</option><option>Sales</option><option>IT Support</option><option>Legal & Compliance</option><option>Customer Success</option></select>
+      </div>
+      <div class="form-group"><label class="form-label">Band</label>
+        <select id="empBand" class="form-select"><option>L1</option><option>L2</option><option>L3</option><option selected>L4</option><option>L5</option><option>L6</option><option>L7</option></select>
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="form-group"><label class="form-label">Job Title</label><input id="empTitle" class="form-input" placeholder="e.g. Senior Engineer"></div>
+      <div class="form-group"><label class="form-label">Net Salary (₹)</label><input id="empSalary" class="form-input" type="number" placeholder="75000"></div>
+    </div>
+    <div class="grid-2">
+      <div class="form-group"><label class="form-label">Location</label><input id="empLocation" class="form-input" placeholder="e.g. Bengaluru"></div>
+      <div class="form-group"><label class="form-label">Status</label>
+        <select id="empStatus" class="form-select"><option>Active</option><option>On Leave</option><option>Inactive</option></select>
+      </div>
+    </div>
+    <div style="display:flex;gap:.75rem;justify-content:flex-end;margin-top:.5rem;">
+      <button class="btn btn-ghost" onclick="closeModal('addEmpModal')">Cancel</button>
+      <button class="btn btn-primary" id="empSaveBtn" onclick="saveEmployee()">Add Employee</button>
+    </div>
+  </div>
+</div>
+ 
+<div class="modal-backdrop" id="addDonationModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">Record New Donation</div>
+      <button class="modal-close" onclick="closeModal('addDonationModal')">✕</button>
+    </div>
+    <input type="hidden" id="donEditId">
+    <div class="form-group"><label class="form-label">Donor Name</label><input id="donDonor" class="form-input" placeholder="Employee or external donor"></div>
+    <div class="grid-2">
+      <div class="form-group"><label class="form-label">Amount (₹)</label><input id="donAmount" class="form-input" type="number" placeholder="5000"></div>
+      <div class="form-group"><label class="form-label">Campaign</label>
+        <select id="donCampaign" class="form-select"><option>Employee Wellness Fund</option><option>Education Scholarship</option><option>Disaster Relief</option><option>Green Initiative</option></select>
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="form-group"><label class="form-label">Payment Method</label>
+        <select id="donMethod" class="form-select"><option>UPI</option><option>Bank Transfer</option><option>Credit Card</option><option>Cheque</option><option>Crypto</option></select>
+      </div>
+      <div class="form-group"><label class="form-label">Date</label><input id="donDate" class="form-input" type="date"></div>
+    </div>
+    <div class="form-group"><label class="form-label">Status</label>
+      <select id="donStatus" class="form-select"><option>Confirmed</option><option>Pending</option></select>
+    </div>
+    <div style="display:flex;gap:.75rem;justify-content:flex-end;">
+      <button class="btn btn-ghost" onclick="closeModal('addDonationModal')">Cancel</button>
+      <button class="btn btn-primary" id="donSaveBtn" onclick="saveDonation()">💝 Record Donation</button>
+    </div>
+  </div>
+</div>
+ 
+<div class="modal-backdrop" id="addCampaignModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">Create Campaign</div>
+      <button class="modal-close" onclick="closeModal('addCampaignModal')">✕</button>
+    </div>
+    <input type="hidden" id="campEditId">
+    <div class="form-group"><label class="form-label">Campaign Name</label><input id="campName" class="form-input" placeholder="e.g. Education Scholarship 2025"></div>
+    <div class="form-group"><label class="form-label">Description</label><textarea id="campDesc" class="form-textarea" placeholder="Campaign purpose and details..."></textarea></div>
+    <div class="grid-2">
+      <div class="form-group"><label class="form-label">Goal Amount (₹)</label><input id="campGoal" class="form-input" type="number" placeholder="100000"></div>
+      <div class="form-group"><label class="form-label">Category</label>
+        <select id="campCategory" class="form-select"><option>Education</option><option>Healthcare</option><option>Environment</option><option>Disaster Relief</option><option>Welfare</option></select>
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="form-group"><label class="form-label">Icon (emoji)</label><input id="campIcon" class="form-input" placeholder="🎯"></div>
+      <div class="form-group"><label class="form-label">End Date</label><input id="campEnd" class="form-input" type="date"></div>
+    </div>
+    <div style="display:flex;gap:.75rem;justify-content:flex-end;">
+      <button class="btn btn-ghost" onclick="closeModal('addCampaignModal')">Cancel</button>
+      <button class="btn btn-primary" id="campSaveBtn" onclick="saveCampaign()">🎯 Launch Campaign</button>
+    </div>
+  </div>
+</div>
+ 
+<div class="modal-backdrop" id="applyLeaveModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">Apply for Leave</div>
+      <button class="modal-close" onclick="closeModal('applyLeaveModal')">✕</button>
+    </div>
+    <input type="hidden" id="leaveEditId">
+    <div class="form-group"><label class="form-label">Employee</label>
+      <select id="leaveEmp" class="form-select"><option>James Borg</option><option>John Smith</option><option>Franklin Wong</option><option>Sneha Iyer</option><option>Priya Raman</option><option>Ramesh Narayan</option><option>Rohan Verma</option><option>Ananya Ghosh</option><option>Ravi Kumar</option></select>
+    </div>
+    <div class="form-group"><label class="form-label">Leave Type</label>
+      <select id="leaveType" class="form-select"><option>Casual</option><option>Sick</option><option>Earned</option><option>Maternity</option><option>Paternity</option><option>Unpaid</option></select>
+    </div>
+    <div class="grid-2">
+      <div class="form-group"><label class="form-label">From Date</label><input id="leaveFrom" class="form-input" type="date"></div>
+      <div class="form-group"><label class="form-label">To Date</label><input id="leaveTo" class="form-input" type="date"></div>
+    </div>
+    <div class="form-group"><label class="form-label">Reason</label><textarea id="leaveReason" class="form-textarea" placeholder="Reason for leave..."></textarea></div>
+    <div style="display:flex;gap:.75rem;justify-content:flex-end;">
+      <button class="btn btn-ghost" onclick="closeModal('applyLeaveModal')">Cancel</button>
+      <button class="btn btn-primary" id="leaveSaveBtn" onclick="applyLeave()">Submit Request</button>
+    </div>
+  </div>
+</div>
+ 
+<div class="modal-backdrop" id="raiseSalaryModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">Raise Salary by Department</div>
+      <button class="modal-close" onclick="closeModal('raiseSalaryModal')">✕</button>
+    </div>
+    <div class="form-group"><label class="form-label">Department</label>
+      <select class="form-select"><option>Engineering</option><option>Human Resources</option><option>Finance</option><option>Marketing</option><option>Operations</option></select>
+    </div>
+    <div class="form-group"><label class="form-label">Raise Percentage</label>
+      <input class="form-input" type="number" placeholder="e.g. 10" max="50" min="1">
+    </div>
+    <div class="form-group"><label class="form-label">Effective From</label><input class="form-input" type="date"></div>
+    <div class="form-group"><label class="form-label">Reason</label>
+      <select class="form-select"><option>Annual Increment</option><option>Promotion</option><option>Market Correction</option><option>Other</option></select>
+    </div>
+    <div style="display:flex;gap:.75rem;justify-content:flex-end;">
+      <button class="btn btn-ghost" onclick="closeModal('raiseSalaryModal')">Cancel</button>
+      <button class="btn btn-primary" onclick="raiseSalary()">📈 Apply Raise</button>
+    </div>
+  </div>
+</div>
+ 
+<div class="modal-backdrop" id="notifModal">
+  <div class="modal" style="max-width:400px;">
+    <div class="modal-header">
+      <div class="modal-title">🔔 Notifications</div>
+      <button class="modal-close" onclick="closeModal('notifModal')">✕</button>
+    </div>
+    <div id="notifList"></div>
+  </div>
+</div>
+ 
+<div class="modal-backdrop" id="profileModal">
+  <div class="modal" style="max-width:380px;">
+    <div class="modal-header">
+      <div class="modal-title">My Profile</div>
+      <button class="modal-close" onclick="closeModal('profileModal')">✕</button>
+    </div>
+    <div style="text-align:center;margin-bottom:1.5rem;">
+      <div class="avatar avatar-lg" style="margin:0 auto .75rem;background:var(--accent);color:#fff;font-size:1.2rem;">JB</div>
+      <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:1.1rem;">James Borg</div>
+      <div style="font-size:.85rem;color:var(--text-muted);">CEO · L7 · Operations</div>
+      <div style="font-size:.8rem;color:var(--accent);margin-top:.25rem;"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="462c272b233568242934210625292b3627283f6825292b">[email&#160;protected]</a></div>
+    </div>
+    <div class="grid-2" style="gap:.75rem;">
+      <div style="background:var(--bg-card2);border-radius:12px;padding:.85rem;text-align:center;">
+        <div style="font-size:.7rem;color:var(--text-muted);margin-bottom:.25rem;">HIRE DATE</div>
+        <div style="font-weight:600;font-size:.9rem;">Nov 1, 2002</div>
+      </div>
+      <div style="background:var(--bg-card2);border-radius:12px;padding:.85rem;text-align:center;">
+        <div style="font-size:.7rem;color:var(--text-muted);margin-bottom:.25rem;">NET SALARY</div>
+        <div style="font-weight:600;font-size:.9rem;">₹3,20,000</div>
+      </div>
+    </div>
+    <div style="margin-top:1rem;display:flex;gap:.5rem;flex-wrap:wrap;">
+      <span class="badge badge-pink">leadership</span><span class="badge badge-purple">strategy</span><span class="badge badge-blue">finance</span>
+    </div>
+    <button class="btn btn-ghost" style="width:100%;justify-content:center;margin-top:1rem;">✏️ Edit Profile</button>
+  </div>
+</div>
+ 
+<div class="modal-backdrop" id="settingsModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">⚙️ Settings</div>
+      <button class="modal-close" onclick="closeModal('settingsModal')">✕</button>
+    </div>
+    <div class="form-group"><label class="form-label">Company Name</label><input class="form-input" value="Nexus Corp India Ltd."></div>
+    <div class="form-group"><label class="form-label">Financial Year</label><select class="form-select"><option>April–March (India)</option><option>Jan–Dec</option></select></div>
+    <div class="form-group"><label class="form-label">Default Currency</label><select class="form-select"><option>INR (₹)</option><option>USD ($)</option></select></div>
+    <div class="form-group"><label class="form-label">Date Format</label><select class="form-select"><option>DD/MM/YYYY</option><option>MM/DD/YYYY</option><option>YYYY-MM-DD</option></select></div>
+    <div style="display:flex;gap:.75rem;justify-content:flex-end;">
+      <button class="btn btn-danger" onclick="resetAllData()">🗑 Reset All Data</button>
+      <button class="btn btn-ghost" onclick="closeModal('settingsModal')">Cancel</button>
+      <button class="btn btn-primary" onclick="showToast('Settings saved!','success');closeModal('settingsModal')">Save Settings</button>
+    </div>
+  </div>
+</div>
+ 
+<div class="modal-backdrop" id="auditModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">🔍 Audit Log</div>
+      <button class="modal-close" onclick="closeModal('auditModal')">✕</button>
+    </div>
+    <div id="auditList"></div>
+  </div>
+</div>
+ 
+<div class="modal-backdrop" id="addReviewModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">Add Performance Review</div>
+      <button class="modal-close" onclick="closeModal('addReviewModal')">✕</button>
+    </div>
+    <input type="hidden" id="reviewEditId">
+    <div class="form-group"><label class="form-label">Employee</label>
+      <select id="reviewEmp" class="form-select"><option>John Smith</option><option>Franklin Wong</option><option>Sneha Iyer</option><option>Rohan Verma</option><option>Aditya Kulkarni</option><option>Ahmad Jabbar</option><option>Vijay Sharma</option><option>Joyce English</option></select>
+    </div>
+    <div class="grid-2">
+      <div class="form-group"><label class="form-label">Period</label><input id="reviewPeriod" class="form-input" placeholder="e.g. 2024-Annual"></div>
+      <div class="form-group"><label class="form-label">Department</label><input id="reviewDept" class="form-input" placeholder="e.g. Engineering"></div>
+    </div>
+    <div class="grid-2">
+      <div class="form-group"><label class="form-label">Technical (1-10)</label><input id="reviewTech" class="form-input" type="number" min="1" max="10"></div>
+      <div class="form-group"><label class="form-label">Communication (1-10)</label><input id="reviewComm" class="form-input" type="number" min="1" max="10"></div>
+      <div class="form-group"><label class="form-label">Teamwork (1-10)</label><input id="reviewTeam" class="form-input" type="number" min="1" max="10"></div>
+      <div class="form-group"><label class="form-label">Leadership (1-10)</label><input id="reviewLead" class="form-input" type="number" min="1" max="10"></div>
+    </div>
+    <div class="form-group"><label class="form-label">Rating</label>
+      <select id="reviewRating" class="form-select"><option>Outstanding</option><option>Exceeds Expectations</option><option>Meets Expectations</option><option>Needs Improvement</option></select>
+    </div>
+    <div style="display:flex;gap:.75rem;justify-content:flex-end;">
+      <button class="btn btn-ghost" onclick="closeModal('addReviewModal')">Cancel</button>
+      <button class="btn btn-primary" id="reviewSaveBtn" onclick="saveReview()">Save Review</button>
+    </div>
+  </div>
+</div>
+ 
+<div class="modal-backdrop" id="addTrainingModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">New Training Program</div>
+      <button class="modal-close" onclick="closeModal('addTrainingModal')">✕</button>
+    </div>
+    <input type="hidden" id="trainingEditId">
+    <div class="form-group"><label class="form-label">Training Name</label><input id="trainingName" class="form-input" placeholder="e.g. AWS Cloud Practitioner"></div>
+    <div class="grid-2">
+      <div class="form-group"><label class="form-label">Type</label><select id="trainingType" class="form-select"><option>Technical</option><option>Soft Skills</option><option>Compliance</option><option>Leadership</option><option>Safety</option></select></div>
+      <div class="form-group"><label class="form-label">Mode</label><select id="trainingMode" class="form-select"><option>Online</option><option>Offline</option><option>Hybrid</option></select></div>
+    </div>
+    <div class="grid-2">
+      <div class="form-group"><label class="form-label">Duration (hours)</label><input id="trainingDuration" class="form-input" type="number" placeholder="24"></div>
+      <div class="form-group"><label class="form-label">Cost per Person (₹)</label><input id="trainingCost" class="form-input" type="number" placeholder="10000"></div>
+    </div>
+    <div class="grid-2">
+      <div class="form-group"><label class="form-label">Enrolled</label><input id="trainingEnrolled" class="form-input" type="number" placeholder="0"></div>
+      <div class="form-group"><label class="form-label">Department</label><input id="trainingDept" class="form-input" placeholder="e.g. Engineering"></div>
+    </div>
+    <div style="display:flex;gap:.75rem;justify-content:flex-end;">
+      <button class="btn btn-ghost" onclick="closeModal('addTrainingModal')">Cancel</button>
+      <button class="btn btn-primary" id="trainingSaveBtn" onclick="saveTraining()">Create Program</button>
+    </div>
+  </div>
+</div>
+ 
+<div class="modal-backdrop" id="addAssetModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">Add Asset</div>
+      <button class="modal-close" onclick="closeModal('addAssetModal')">✕</button>
+    </div>
+    <input type="hidden" id="assetEditId">
+    <div class="form-group"><label class="form-label">Asset Name</label><input id="assetName" class="form-input" placeholder="e.g. Dell Latitude 5520"></div>
+    <div class="grid-2">
+      <div class="form-group"><label class="form-label">Type</label><select id="assetType" class="form-select"><option>Laptop</option><option>Desktop</option><option>Mobile</option><option>Vehicle</option><option>Furniture</option><option>Equipment</option><option>Other</option></select></div>
+      <div class="form-group"><label class="form-label">Serial Number</label><input id="assetSerial" class="form-input" placeholder="SN-XXXXXXXX"></div>
+    </div>
+    <div class="grid-2">
+      <div class="form-group"><label class="form-label">Assigned To</label><input id="assetAssigned" class="form-input" placeholder="Employee name or -"></div>
+      <div class="form-group"><label class="form-label">Condition</label><select id="assetCondition" class="form-select"><option>New</option><option>Good</option><option>Fair</option><option>Poor</option></select></div>
+    </div>
+    <div class="grid-2">
+      <div class="form-group"><label class="form-label">Purchase Cost (₹)</label><input id="assetCost" class="form-input" type="number"></div>
+      <div class="form-group"><label class="form-label">Warranty Expiry</label><input id="assetWarranty" class="form-input" type="date"></div>
+    </div>
+    <div style="display:flex;gap:.75rem;justify-content:flex-end;">
+      <button class="btn btn-ghost" onclick="closeModal('addAssetModal')">Cancel</button>
+      <button class="btn btn-primary" id="assetSaveBtn" onclick="saveAsset()">Add Asset</button>
+    </div>
+  </div>
+</div>
+ 
+<!-- TOAST CONTAINER -->
+<div class="toast-container" id="toastContainer"></div>
+ 
+<script>
+// ============ DATA ============
+const employees = [
+  {id:1,name:'James Borg',title:'CEO',dept:'Operations',band:'L7',status:'Active',location:'Chennai',net:320000,gender:'M',email:'james.borg@company.com',skills:['leadership','strategy','finance']},
+  {id:2,name:'John Smith',title:'Senior Engineer',dept:'Engineering',band:'L5',status:'Active',location:'Bengaluru',net:134250,gender:'M',email:'john.smith@company.com',skills:['java','microservices','kafka']},
+  {id:3,name:'Joyce English',title:'HR Manager',dept:'Human Resources',band:'L4',status:'Active',location:'Chennai',net:116300,gender:'F',email:'joyce.english@company.com',skills:['recruitment','payroll']},
+  {id:4,name:'Franklin Wong',title:'Engineering Manager',dept:'Engineering',band:'L5',status:'Active',location:'Bengaluru',net:170750,gender:'M',email:'franklin.wong@company.com',skills:['aws','agile']},
+  {id:5,name:'Alicia Zelaya',title:'Finance Analyst',dept:'Finance',band:'L3',status:'Active',location:'Mumbai',net:91800,gender:'F',email:'alicia.zelaya@company.com',skills:['excel','sap']},
+  {id:6,name:'Ramesh Narayan',title:'Software Engineer',dept:'Engineering',band:'L4',status:'Active',location:'Bengaluru',net:126400,gender:'M',email:'ramesh.narayan@company.com',skills:['python','django']},
+  {id:7,name:'Ahmad Jabbar',title:'Finance Manager',dept:'Finance',band:'L5',status:'Active',location:'Mumbai',net:175250,gender:'M',email:'ahmad.jabbar@company.com',skills:['ifrs','treasury']},
+  {id:8,name:'Ellen Abel',title:'Marketing Lead',dept:'Marketing',band:'L4',status:'On Leave',location:'Hyderabad',net:108350,gender:'F',email:'ellen.abel@company.com',skills:['seo','google-ads']},
+  {id:9,name:'Priya Raman',title:'HR Executive',dept:'Human Resources',band:'L3',status:'Active',location:'Chennai',net:83300,gender:'F',email:'priya.raman@company.com',skills:['talent-acquisition']},
+  {id:10,name:'Kiran Mehta',title:'Operations Manager',dept:'Operations',band:'L5',status:'Active',location:'Pune',net:151000,gender:'M',email:'kiran.mehta@company.com',skills:['lean','logistics']},
+  {id:11,name:'Sneha Iyer',title:'R&D Scientist',dept:'Research & Development',band:'L4',status:'Active',location:'Bengaluru',net:136600,gender:'F',email:'sneha.iyer@company.com',skills:['ml','pytorch']},
+  {id:12,name:'Arjun Pillai',title:'Sales Executive',dept:'Sales',band:'L2',status:'Active',location:'Delhi',net:75200,gender:'M',email:'arjun.pillai@company.com',skills:['crm','b2b']},
+  {id:13,name:'Meena Krishnan',title:'IT Support Engineer',dept:'IT Support',band:'L3',status:'Active',location:'Kolkata',net:79250,gender:'F',email:'meena.krishnan@company.com',skills:['azure','networking']},
+  {id:14,name:'Vijay Sharma',title:'Senior Sales Manager',dept:'Sales',band:'L5',status:'Active',location:'Delhi',net:161750,gender:'M',email:'vijay.sharma@company.com',skills:['enterprise','forecasting']},
+  {id:15,name:'Divya Nair',title:'Junior Developer',dept:'Engineering',band:'L1',status:'Active',location:'Mumbai',net:67800,gender:'F',email:'divya.nair@company.com',skills:['react','typescript']},
+  {id:16,name:'Rohan Verma',title:'DevOps Engineer',dept:'Engineering',band:'L4',status:'Active',location:'Mumbai',net:138200,gender:'M',email:'rohan.verma@company.com',skills:['kubernetes','terraform']},
+  {id:17,name:'Lakshmi Subramaniam',title:'Legal Counsel',dept:'Legal & Compliance',band:'L5',status:'Active',location:'Chennai',net:166500,gender:'F',email:'lakshmi.s@company.com',skills:['corporate-law','gdpr']},
+  {id:18,name:'Nitin Gupta',title:'Data Engineer',dept:'Engineering',band:'L3',status:'Active',location:'Delhi',net:119000,gender:'M',email:'nitin.gupta@company.com',skills:['spark','snowflake']},
+  {id:19,name:'Deepa Menon',title:'Customer Success Manager',dept:'Customer Success',band:'L3',status:'Active',location:'Kochi',net:88700,gender:'F',email:'deepa.menon@company.com',skills:['zendesk','nps']},
+  {id:20,name:'Suresh Yadav',title:'QA Lead',dept:'Engineering',band:'L4',status:'Active',location:'Hyderabad',net:136500,gender:'M',email:'suresh.yadav@company.com',skills:['selenium','jira']},
+  {id:21,name:'Kavya Reddy',title:'Marketing Analyst',dept:'Marketing',band:'L1',status:'Active',location:'Hyderabad',net:72500,gender:'F',email:'kavya.reddy@company.com',skills:['tableau','hubspot']},
+  {id:22,name:'Abhishek Joshi',title:'Backend Developer',dept:'Engineering',band:'L3',status:'Active',location:'Pune',net:112600,gender:'M',email:'abhishek.joshi@company.com',skills:['nodejs','redis']},
+  {id:23,name:'Sunita Patel',title:'HR Business Partner',dept:'Human Resources',band:'L4',status:'Active',location:'Ahmedabad',net:122700,gender:'F',email:'sunita.patel@company.com',skills:['hrbp','kpi']},
+  {id:24,name:'Ravi Kumar',title:'Compliance Officer',dept:'Legal & Compliance',band:'L4',status:'Active',location:'Delhi',net:129100,gender:'M',email:'ravi.kumar@company.com',skills:['sebi','sox']},
+  {id:25,name:'Pooja Singh',title:'Sales Analyst',dept:'Sales',band:'L2',status:'Active',location:'Jaipur',net:78400,gender:'F',email:'pooja.singh@company.com',skills:['salesforce','power-bi']},
+  {id:26,name:'Aditya Kulkarni',title:'Cloud Architect',dept:'Engineering',band:'L5',status:'Active',location:'Pune',net:182000,gender:'M',email:'aditya.kulkarni@company.com',skills:['gcp','security']},
+  {id:27,name:'Swathi Nambiar',title:'R&D Engineer',dept:'Research & Development',band:'L3',status:'Active',location:'Kochi',net:107200,gender:'F',email:'swathi.nambiar@company.com',skills:['computer-vision','matlab']},
+  {id:28,name:'Gaurav Tiwari',title:'Operations Analyst',dept:'Operations',band:'L3',status:'Active',location:'Delhi',net:99800,gender:'M',email:'gaurav.tiwari@company.com',skills:['erp','sap']},
+  {id:29,name:'Ananya Ghosh',title:'IT Support Analyst',dept:'IT Support',band:'L2',status:'Active',location:'Kolkata',net:65100,gender:'F',email:'ananya.ghosh@company.com',skills:['itil','scripting']},
+  {id:30,name:'Manish Chauhan',title:'Finance Controller',dept:'Finance',band:'L5',status:'Active',location:'Jaipur',net:163800,gender:'M',email:'manish.chauhan@company.com',skills:['gaap','budgeting']},
+];
+ 
+const departments = [
+  {name:'Human Resources',manager:'Joyce English',budget:5000000,headcount:3,cc:'CC-HR-01'},
+  {name:'Engineering',manager:'Franklin Wong',budget:25000000,headcount:11,cc:'CC-ENG-02'},
+  {name:'Finance',manager:'Ahmad Jabbar',budget:8000000,headcount:3,cc:'CC-FIN-03'},
+  {name:'Marketing',manager:'Ellen Abel',budget:6000000,headcount:2,cc:'CC-MKT-04'},
+  {name:'Operations',manager:'James Borg',budget:10000000,headcount:2,cc:'CC-OPS-05'},
+  {name:'Research & Development',manager:'Sneha Iyer',budget:18000000,headcount:2,cc:'CC-RND-06'},
+  {name:'Sales',manager:'Vijay Sharma',budget:7500000,headcount:3,cc:'CC-SAL-07'},
+  {name:'IT Support',manager:'Meena Krishnan',budget:4000000,headcount:2,cc:'CC-ITS-08'},
+  {name:'Legal & Compliance',manager:'Lakshmi Subramaniam',budget:3500000,headcount:2,cc:'CC-LEG-09'},
+  {name:'Customer Success',manager:'Deepa Menon',budget:4500000,headcount:1,cc:'CC-CSX-10'},
+];
+ 
+ 
+// ============ DEFAULT DATA ============
+const DEFAULT_DONATIONS = [
+  {id:101,donor:'James Borg',amount:25000,campaign:'Employee Wellness Fund',method:'Bank Transfer',date:'2024-01-15',status:'Confirmed'},
+  {id:102,donor:'John Smith',amount:5000,campaign:'Education Scholarship',method:'UPI',date:'2024-02-01',status:'Confirmed'},
+  {id:103,donor:'Franklin Wong',amount:10000,campaign:'Disaster Relief',method:'Credit Card',date:'2024-02-14',status:'Confirmed'},
+  {id:104,donor:'Sneha Iyer',amount:7500,campaign:'Green Initiative',method:'UPI',date:'2024-03-05',status:'Confirmed'},
+  {id:105,donor:'Ahmad Jabbar',amount:15000,campaign:'Education Scholarship',method:'Bank Transfer',date:'2024-03-15',status:'Confirmed'},
+  {id:106,donor:'Lakshmi Subramaniam',amount:12000,campaign:'Employee Wellness Fund',method:'Credit Card',date:'2024-04-01',status:'Confirmed'},
+  {id:107,donor:'Vijay Sharma',amount:8000,campaign:'Disaster Relief',method:'UPI',date:'2024-04-20',status:'Confirmed'},
+  {id:108,donor:'Kiran Mehta',amount:6000,campaign:'Green Initiative',method:'Bank Transfer',date:'2024-05-01',status:'Pending'},
+  {id:109,donor:'Aditya Kulkarni',amount:20000,campaign:'Education Scholarship',method:'Credit Card',date:'2024-05-15',status:'Confirmed'},
+  {id:110,donor:'Rohan Verma',amount:4500,campaign:'Employee Wellness Fund',method:'UPI',date:'2024-06-01',status:'Confirmed'},
+  {id:111,donor:'External – TCS Foundation',amount:100000,campaign:'Education Scholarship',method:'Cheque',date:'2024-06-15',status:'Confirmed'},
+  {id:112,donor:'Manish Chauhan',amount:9000,campaign:'Disaster Relief',method:'UPI',date:'2024-07-01',status:'Confirmed'},
+];
+const DEFAULT_CAMPAIGNS = [
+  {id:201,name:'Employee Wellness Fund',desc:'Supporting mental health and wellness for all employees',goal:200000,raised:138000,icon:'🧘',category:'Welfare',status:'Active',end:'2024-12-31'},
+  {id:202,name:'Education Scholarship',desc:"Annual scholarship fund for employees' children",goal:500000,raised:407500,icon:'📚',category:'Education',status:'Active',end:'2025-03-31'},
+  {id:203,name:'Disaster Relief Fund',desc:'Emergency support for employees affected by natural disasters',goal:150000,raised:88000,icon:'🆘',category:'Disaster Relief',status:'Active',end:'2024-12-31'},
+  {id:204,name:'Green Initiative',desc:'Carbon offset and renewable energy contribution program',goal:300000,raised:64500,icon:'🌱',category:'Environment',status:'Active',end:'2025-06-30'},
+  {id:205,name:'Healthcare Support 2023',desc:'Medical assistance fund for low-income employees',goal:100000,raised:100000,icon:'🏥',category:'Healthcare',status:'Completed',end:'2023-12-31'},
+  {id:206,name:'Flood Relief 2023',desc:'Emergency relief for employees affected by Chennai floods',goal:75000,raised:82000,icon:'🌊',category:'Disaster Relief',status:'Completed',end:'2023-10-31'},
+];
+const DEFAULT_PERFORMANCES = [
+  {id:301,emp:'John Smith',dept:'Engineering',period:'2023-Annual',tech:9,comm:8,team:9,lead:7,rating:'Outstanding'},
+  {id:302,emp:'Franklin Wong',dept:'Engineering',period:'2023-Annual',tech:9,comm:8,team:8,lead:9,rating:'Outstanding'},
+  {id:303,emp:'Sneha Iyer',dept:'R&D',period:'2023-Annual',tech:9,comm:7,team:8,lead:8,rating:'Outstanding'},
+  {id:304,emp:'Ahmad Jabbar',dept:'Finance',period:'2023-Annual',tech:8,comm:8,team:9,lead:9,rating:'Outstanding'},
+  {id:305,emp:'Vijay Sharma',dept:'Sales',period:'2023-Annual',tech:8,comm:9,team:8,lead:9,rating:'Exceeds Expectations'},
+  {id:306,emp:'Joyce English',dept:'HR',period:'2023-Annual',tech:7,comm:9,team:8,lead:8,rating:'Exceeds Expectations'},
+  {id:307,emp:'Ellen Abel',dept:'Marketing',period:'2023-Annual',tech:7,comm:9,team:8,lead:7,rating:'Exceeds Expectations'},
+  {id:308,emp:'Rohan Verma',dept:'Engineering',period:'2023-Annual',tech:9,comm:7,team:8,lead:7,rating:'Outstanding'},
+  {id:309,emp:'Aditya Kulkarni',dept:'Engineering',period:'2024-H1',tech:9,comm:8,team:8,lead:9,rating:'Outstanding'},
+  {id:310,emp:'Ramesh Narayan',dept:'Engineering',period:'2023-Annual',tech:8,comm:7,team:8,lead:6,rating:'Exceeds Expectations'},
+  {id:311,emp:'Lakshmi Subramaniam',dept:'Legal',period:'2023-Annual',tech:8,comm:9,team:8,lead:9,rating:'Exceeds Expectations'},
+  {id:312,emp:'Kiran Mehta',dept:'Operations',period:'2023-Annual',tech:8,comm:7,team:8,lead:8,rating:'Exceeds Expectations'},
+];
+const DEFAULT_TRAININGS = [
+  {id:401,name:'AWS Cloud Practitioner',type:'Technical',mode:'Online',duration:24,cost:8000,enrolled:5,completed:5,dept:'Engineering'},
+  {id:402,name:'Effective Communication',type:'Soft Skills',mode:'Offline',duration:16,cost:5000,enrolled:3,completed:3,dept:'HR'},
+  {id:403,name:'POSH Awareness 2024',type:'Compliance',mode:'Online',duration:8,cost:0,enrolled:2,completed:2,dept:'HR'},
+  {id:404,name:'Python for Data Science',type:'Technical',mode:'Online',duration:60,cost:12000,enrolled:3,completed:3,dept:'R&D'},
+  {id:405,name:'Leadership Excellence',type:'Leadership',mode:'Hybrid',duration:24,cost:15000,enrolled:2,completed:2,dept:'Operations'},
+  {id:406,name:'Cybersecurity Fundamentals',type:'Technical',mode:'Online',duration:24,cost:10000,enrolled:3,completed:3,dept:'IT Support'},
+  {id:407,name:'Sales Negotiation Mastery',type:'Soft Skills',mode:'Offline',duration:16,cost:8000,enrolled:3,completed:3,dept:'Sales'},
+  {id:408,name:'Financial Modelling in Excel',type:'Technical',mode:'Online',duration:30,cost:6000,enrolled:3,completed:3,dept:'Finance'},
+  {id:409,name:'Agile & Scrum Certification',type:'Technical',mode:'Online',duration:24,cost:11000,enrolled:4,completed:4,dept:'Engineering'},
+  {id:410,name:'GCP Professional Architect',type:'Technical',mode:'Online',duration:24,cost:14000,enrolled:2,completed:2,dept:'Engineering'},
+  {id:411,name:'Legal Risk Management',type:'Compliance',mode:'Offline',duration:16,cost:10000,enrolled:2,completed:2,dept:'Legal'},
+  {id:412,name:'Kubernetes & Docker',type:'Technical',mode:'Online',duration:24,cost:12000,enrolled:2,completed:0,dept:'Engineering'},
+  {id:413,name:'Executive Coaching Program',type:'Leadership',mode:'Offline',duration:24,cost:25000,enrolled:1,completed:0,dept:'Operations'},
+];
+const DEFAULT_ASSETS = [
+  {id:501,name:'Dell Latitude 5520',type:'Laptop',serial:'DL5520-001',assignedTo:'John Smith',cost:75000,condition:'Good',warranty:'2024-06-01'},
+  {id:502,name:'HP EliteBook 840',type:'Laptop',serial:'HP840-002',assignedTo:'Franklin Wong',cost:85000,condition:'Good',warranty:'2025-01-15'},
+  {id:503,name:'Lenovo ThinkPad E15',type:'Laptop',serial:'LTP-003',assignedTo:'Ramesh Narayan',cost:70000,condition:'Good',warranty:'2025-05-10'},
+  {id:504,name:'Dell OptiPlex 7090',type:'Desktop',serial:'DOP-004',assignedTo:'Joyce English',cost:55000,condition:'Fair',warranty:'2023-03-20'},
+  {id:505,name:'iPhone 14 Pro',type:'Mobile',serial:'IPH14-005',assignedTo:'James Borg',cost:95000,condition:'Good',warranty:'2025-09-01'},
+  {id:506,name:'Samsung Galaxy S23',type:'Mobile',serial:'SGS23-006',assignedTo:'Ahmad Jabbar',cost:70000,condition:'Good',warranty:'2025-10-15'},
+  {id:507,name:'Toyota Innova Crysta',type:'Vehicle',serial:'TN01AB1234',assignedTo:'Kiran Mehta',cost:1400000,condition:'Good',warranty:'2024-07-01'},
+  {id:508,name:'Dell PowerEdge R750',type:'Equipment',serial:'DPER750-009',assignedTo:'Meena Krishnan',cost:600000,condition:'Good',warranty:'2025-11-01'},
+  {id:509,name:'MacBook Pro 14" M3',type:'Laptop',serial:'MBP14-010',assignedTo:'Sneha Iyer',cost:175000,condition:'New',warranty:'2027-01-01'},
+  {id:510,name:'MacBook Air M2',type:'Laptop',serial:'MBA-M2-013',assignedTo:'Rohan Verma',cost:115000,condition:'Good',warranty:'2026-08-10'},
+  {id:511,name:'Surface Pro 9',type:'Laptop',serial:'MSP9-014',assignedTo:'Nitin Gupta',cost:98000,condition:'New',warranty:'2026-09-20'},
+  {id:512,name:'Dell Precision 5680',type:'Laptop',serial:'DLP5680-016',assignedTo:'Aditya Kulkarni',cost:145000,condition:'New',warranty:'2027-02-01'},
+  {id:513,name:'Skoda Octavia',type:'Vehicle',serial:'MH01XY5678',assignedTo:'Lakshmi Subramaniam',cost:2500000,condition:'Good',warranty:'2025-03-15'},
+  {id:514,name:'HP Z4 Workstation',type:'Desktop',serial:'HPZ4-018',assignedTo:'Swathi Nambiar',cost:180000,condition:'Good',warranty:'2026-04-10'},
+  {id:515,name:'Canon imagePROGRAF',type:'Equipment',serial:'CAN-PRO-019',assignedTo:'-',cost:85000,condition:'Good',warranty:'2026-06-01'},
+  {id:516,name:'Logitech VC Kit x5',type:'Equipment',serial:'LGT-VC-020',assignedTo:'-',cost:60000,condition:'New',warranty:'2026-12-01'},
+  {id:517,name:'Conference Chair x20',type:'Furniture',serial:'FURN-008',assignedTo:'-',cost:100000,condition:'New',warranty:'-'},
+];
+const DEFAULT_LEAVES = [
+  {id:601,emp:'John Smith',type:'Casual',from:'2024-01-15',to:'2024-01-16',days:2,reason:'Personal work',status:'Approved'},
+  {id:602,emp:'Ramesh Narayan',type:'Sick',from:'2024-02-10',to:'2024-02-12',days:3,reason:'Fever',status:'Approved'},
+  {id:603,emp:'Priya Raman',type:'Earned',from:'2024-03-05',to:'2024-03-12',days:8,reason:'Family vacation',status:'Approved'},
+  {id:604,emp:'Joyce English',type:'Casual',from:'2024-04-01',to:'2024-04-01',days:1,reason:'Personal work',status:'Approved'},
+  {id:605,emp:'Divya Nair',type:'Sick',from:'2024-04-20',to:'2024-04-22',days:3,reason:'Medical procedure',status:'Approved'},
+  {id:606,emp:'Sneha Iyer',type:'Earned',from:'2024-05-01',to:'2024-05-07',days:7,reason:'Annual vacation',status:'Approved'},
+  {id:607,emp:'Ellen Abel',type:'Maternity',from:'2024-08-01',to:'2024-10-31',days:92,reason:'Maternity leave',status:'Approved'},
+  {id:608,emp:'John Smith',type:'Earned',from:'2024-11-25',to:'2024-11-29',days:5,reason:'End of year break',status:'Pending'},
+  {id:609,emp:'Priya Raman',type:'Sick',from:'2024-12-02',to:'2024-12-03',days:2,reason:'Migraine',status:'Pending'},
+  {id:610,emp:'Ananya Ghosh',type:'Sick',from:'2024-12-09',to:'2024-12-10',days:2,reason:'Flu',status:'Pending'},
+  {id:611,emp:'Ravi Kumar',type:'Unpaid',from:'2025-02-03',to:'2025-02-07',days:5,reason:'Personal leave',status:'Rejected'},
+  {id:612,emp:'Rohan Verma',type:'Paternity',from:'2024-03-10',to:'2024-03-17',days:8,reason:'Newborn',status:'Approved'},
+];
+ 
+// ============ LOCALSTORAGE PERSISTENCE ============
+const LS = 'datavault_v1';
+ 
+function loadData(){
+  try {
+    const saved = localStorage.getItem(LS);
+    if(saved){
+      const d = JSON.parse(saved);
+      if(d.employees) employees.length=0, employees.push(...d.employees);
+      if(d.donations) donations.length=0, donations.push(...d.donations);
+      if(d.campaigns) campaigns.length=0, campaigns.push(...d.campaigns);
+      if(d.performances) performances.length=0, performances.push(...d.performances);
+      if(d.trainings) trainings.length=0, trainings.push(...d.trainings);
+      if(d.assets) assets.length=0, assets.push(...d.assets);
+      if(d.leaveRequests) leaveRequests.length=0, leaveRequests.push(...d.leaveRequests);
+      if(d.auditLogs) auditLogs.length=0, auditLogs.push(...d.auditLogs);
+    }
+  } catch(e){ console.warn('Failed to load saved data',e); }
+}
+ 
+function saveData(){
+  try {
+    localStorage.setItem(LS, JSON.stringify({
+      employees, donations, campaigns, performances,
+      trainings, assets, leaveRequests, auditLogs
+    }));
+  } catch(e){ console.warn('Failed to save data',e); }
+}
+ 
+function addAuditLog(action, table, user, desc){
+  const now = new Date();
+  const time = now.toISOString().slice(0,10)+' '+now.toTimeString().slice(0,5);
+  auditLogs.unshift({action, table, user, time, desc});
+  if(auditLogs.length > 100) auditLogs.pop();
+}
+ 
+function resetAllData(){
+  if(!confirm('Reset ALL data to defaults? This will erase all your changes.'))return;
+  localStorage.removeItem(LS);
+  location.reload();
+}
+ 
+// Live data arrays (will be overwritten by loadData if saved data exists)
+const donations = [...DEFAULT_DONATIONS];
+const campaigns = [...DEFAULT_CAMPAIGNS];
+const projects = [
+  {id:701,name:'Cloud Migration',status:'Active',priority:'Critical',budget:8000000,team:6,dept:'Engineering'},
+  {id:702,name:'AI Chatbot R&D',status:'Active',priority:'High',budget:6000000,team:3,dept:'R&D'},
+  {id:703,name:'Sales CRM Upgrade',status:'Active',priority:'High',budget:3000000,team:3,dept:'Sales'},
+  {id:704,name:'Data Warehouse Build',status:'Active',priority:'High',budget:9000000,team:2,dept:'Engineering'},
+  {id:705,name:'IT Infrastructure Refresh',status:'Active',priority:'High',budget:4500000,team:2,dept:'IT Support'},
+  {id:706,name:'Mobile App v2.0',status:'Active',priority:'High',budget:7000000,team:3,dept:'Engineering'},
+  {id:707,name:'Legal Tech Platform',status:'Active',priority:'Medium',budget:2500000,team:2,dept:'Legal'},
+  {id:708,name:'Customer 360 Dashboard',status:'Active',priority:'High',budget:3500000,team:2,dept:'Customer Success'},
+  {id:709,name:'Zero-Trust Security',status:'Active',priority:'Critical',budget:5500000,team:2,dept:'IT Support'},
+  {id:710,name:'Sustainability Reporting',status:'Planning',priority:'Medium',budget:1200000,team:0,dept:'Finance'},
+  {id:711,name:'ERP Implementation',status:'Completed',priority:'High',budget:5000000,team:2,dept:'Engineering'},
+  {id:712,name:'Product X Launch',status:'Completed',priority:'Medium',budget:2000000,team:0,dept:'Marketing'},
+];
+const performances = [...DEFAULT_PERFORMANCES];
+const trainings = [...DEFAULT_TRAININGS];
+const assets = [...DEFAULT_ASSETS];
+const leaveRequests = [...DEFAULT_LEAVES];
+ 
+const attendanceData = [
+  {name:'John Smith',tracked:10,present:8,absent:1,halfDay:1,avgHours:8.3,totalHours:74.5},
+  {name:'Franklin Wong',tracked:8,present:8,absent:0,halfDay:0,avgHours:9.1,totalHours:72.8},
+  {name:'Ramesh Narayan',tracked:8,present:7,absent:1,halfDay:0,avgHours:8.8,totalHours:61.6},
+  {name:'Sneha Iyer',tracked:6,present:6,absent:0,halfDay:0,avgHours:9.0,totalHours:54.0},
+  {name:'Rohan Verma',tracked:5,present:4,absent:1,halfDay:0,avgHours:9.0,totalHours:36.0},
+  {name:'Nitin Gupta',tracked:5,present:4,absent:0,halfDay:1,avgHours:8.2,totalHours:36.9},
+  {name:'Aditya Kulkarni',tracked:4,present:4,absent:0,halfDay:0,avgHours:10.0,totalHours:40.0},
+];
+ 
+const notifications = [
+  {icon:'🌴',text:"John Smith's leave request pending approval",time:'2h ago',type:'warning'},
+  {icon:'⚠️',text:'Dell Latitude 5520 warranty expires in 30 days',time:'4h ago',type:'danger'},
+  {icon:'🎯',text:'Education Scholarship campaign at 81% of goal',time:'1d ago',type:'success'},
+  {icon:'👥',text:'Q4 performance reviews due Dec 31, 2024',time:'2d ago',type:'info'},
+  {icon:'💰',text:'November payroll processed successfully',time:'3d ago',type:'success'},
+];
+ 
+const auditLogs = [
+  {action:'SALARY_RAISE',table:'Salary',user:'james.borg',time:'2024-01-01 09:00',desc:'10% raise for Engineering dept'},
+  {action:'STATUS_CHANGE',table:'Employee',user:'joyce.english',time:'2024-08-01 08:30',desc:'Ellen Abel status → On Leave'},
+  {action:'LEAVE_APPROVED',table:'Leave_Request',user:'franklin.wong',time:'2024-09-05 11:15',desc:'Priya Raman earned leave approved'},
+  {action:'ASSET_ASSIGNED',table:'Asset',user:'system',time:'2024-01-02 10:00',desc:'MacBook Pro assigned to Sneha Iyer'},
+  {action:'DONATION_RECORDED',table:'Donation',user:'hr.admin',time:'2024-06-15 14:22',desc:'TCS Foundation ₹1,00,000 donation'},
+];
+ 
+// Load persisted data (overwrites defaults if saved data exists)
+loadData();
+ 
+// ============ RENDER FUNCTIONS ============
+function renderEmployees(data){
+  const tb=document.getElementById('empTableBody');
+  if(!tb)return;
+  tb.innerHTML=data.map(e=>`
+    <tr>
+      <td><div style="display:flex;align-items:center;gap:.6rem;">
+        <div class="avatar avatar-sm">${e.name.split(' ').map(n=>n[0]).join('').slice(0,2)}</div>
+        <div><div style="font-weight:500;color:var(--text-primary);font-size:.875rem;">${e.name}</div>
+        <div style="font-size:.73rem;color:var(--text-muted);">${e.email||''}</div></div></div></td>
+      <td>${e.title}</td>
+      <td><span class="badge badge-muted">${e.dept}</span></td>
+      <td><span class="badge badge-purple">${e.band}</span></td>
+      <td><span class="badge ${e.status==='Active'?'badge-green':e.status==='On Leave'?'badge-amber':'badge-red'}">${e.status}</span></td>
+      <td style="color:var(--text-muted);font-size:.82rem;">📍 ${e.location||''}</td>
+      <td style="font-weight:600;color:var(--text-primary);">₹${e.net.toLocaleString('en-IN')}</td>
+      <td><div style="display:flex;gap:.35rem;">
+        <button class="btn btn-ghost btn-sm" onclick="editEmployee(${e.id})">✏️</button>
+        <button class="btn btn-ghost btn-sm" style="color:var(--stat-dn)" onclick="deleteEmployee(${e.id})">🗑</button>
+      </div></td>
+    </tr>
+  `).join('');
+}
+ 
+function filterEmployees(){
+  const q=document.getElementById('empSearch').value.toLowerCase();
+  const d=document.getElementById('deptFilter').value;
+  renderEmployees(employees.filter(e=>(e.name.toLowerCase().includes(q)||e.title.toLowerCase().includes(q))&&(!d||e.dept===d)));
+}
+ 
+function renderDepts(){
+  const el=document.getElementById('deptCards');
+  if(!el)return;
+  const deptPayroll={Engineering:868800,Finance:430050,'Human Resources':322300,Marketing:180850,Operations:250800,'Research & Development':243800,Sales:315350,'IT Support':144350,'Legal & Compliance':295600,'Customer Success':88700};
+  el.innerHTML=departments.map(d=>{
+    const pay=deptPayroll[d.name]||0;
+    const util=Math.round(pay*12/d.budget*100);
+    return`<div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1rem;">
+        <div><div class="card-title" style="margin-bottom:.25rem;">${d.name}</div>
+        <div style="font-size:.78rem;color:var(--text-muted);">${d.cc} · Manager: ${d.manager}</div></div>
+        <span class="badge badge-pink">${d.headcount} staff</span>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-bottom:1rem;">
+        <div style="background:var(--bg-card2);border-radius:10px;padding:.75rem;">
+          <div style="font-size:.7rem;color:var(--text-muted);">ANNUAL BUDGET</div>
+          <div style="font-weight:700;font-size:.95rem;margin-top:.2rem;">₹${(d.budget/100000).toFixed(1)}L</div>
+        </div>
+        <div style="background:var(--bg-card2);border-radius:10px;padding:.75rem;">
+          <div style="font-size:.7rem;color:var(--text-muted);">MONTHLY PAYROLL</div>
+          <div style="font-weight:700;font-size:.95rem;margin-top:.2rem;">₹${(pay/100000).toFixed(1)}L</div>
+        </div>
+      </div>
+      <div style="margin-bottom:.35rem;display:flex;justify-content:space-between;">
+        <span style="font-size:.75rem;color:var(--text-muted);">Budget Utilisation</span>
+        <span style="font-size:.75rem;font-weight:600;color:${util>90?'var(--stat-dn)':util>70?'#fbbf24':'var(--stat-up)'};">${util}%</span>
+      </div>
+      <div class="progress"><div class="progress-fill" style="width:${Math.min(util,100)}%;background:${util>90?'var(--accent3)':util>70?'#fbbf24':'linear-gradient(90deg,var(--accent),var(--accent2))'}"></div></div>
+    </div>`;
+  }).join('');
+}
+ 
+function renderPayroll(){
+  const el=document.getElementById('payrollBody');
+  if(!el)return;
+  const sorted=[...employees].sort((a,b)=>b.net-a.net);
+  el.innerHTML=sorted.map((e,i)=>`<tr>
+    <td><div style="font-weight:500;color:var(--text-primary);">${e.name}</div></td>
+    <td><span class="badge badge-muted">${e.dept}</span></td>
+    <td>₹${Math.round(e.net*0.63).toLocaleString('en-IN')}</td>
+    <td>₹${Math.round(e.net*0.25).toLocaleString('en-IN')}</td>
+    <td>₹${Math.round(e.net*0.063).toLocaleString('en-IN')}</td>
+    <td style="color:var(--stat-up);">₹${Math.round(e.net*0.09).toLocaleString('en-IN')}</td>
+    <td style="color:var(--stat-dn);">-₹${Math.round(e.net*0.09).toLocaleString('en-IN')}</td>
+    <td style="font-weight:700;color:var(--accent);">₹${e.net.toLocaleString('en-IN')}</td>
+    <td><span class="badge badge-${i<3?'green':'muted'}">#${i+1}</span></td>
+  </tr>`).join('');
+}
+ 
+function renderLeave(filter){
+  const el=document.getElementById('leaveBody');
+  if(!el)return;
+  const data=filter&&filter!=='all'?leaveRequests.filter(l=>l.status===filter):leaveRequests;
+  el.innerHTML=data.map(l=>`<tr>
+    <td style="font-weight:500;color:var(--text-primary);">${l.emp}</td>
+    <td><span class="badge badge-${l.type==='Sick'?'red':l.type==='Earned'?'blue':l.type==='Maternity'||l.type==='Paternity'?'purple':'pink'}">${l.type}</span></td>
+    <td>${l.from}</td><td>${l.to}</td>
+    <td style="font-weight:600;">${l.days}</td>
+    <td style="font-size:.82rem;color:var(--text-muted);max-width:200px;">${l.reason}</td>
+    <td><span class="badge badge-${l.status==='Approved'?'green':l.status==='Pending'?'amber':'red'}">${l.status}</span></td>
+    <td><div style="display:flex;gap:.3rem;">
+      ${l.status==='Pending'?'<button class="btn btn-primary btn-sm" onclick="approveLeave(this,'+l.id+')">✓</button><button class="btn btn-danger btn-sm" onclick="rejectLeave(this,'+l.id+')">✕</button>':''}
+      <button class="btn btn-ghost btn-sm" onclick="editLeave(${l.id})">✏️</button>
+      <button class="btn btn-ghost btn-sm" style="color:var(--stat-dn)" onclick="deleteLeave(${l.id})">🗑</button>
+    </div></td>
+  </tr>`).join('');
+}
+ 
+function filterLeave(f,btn){
+  document.querySelectorAll('.tabs .tab').forEach(t=>t.classList.remove('active'));
+  if(btn)btn.classList.add('active');
+  renderLeave(f);
+}
+ 
+function renderAttendance(){
+  const el=document.getElementById('attendanceBody');
+  if(!el)return;
+  el.innerHTML=attendanceData.map(a=>`<tr>
+    <td style="font-weight:500;color:var(--text-primary);">${a.name}</td>
+    <td>${a.tracked}</td>
+    <td style="color:var(--stat-up);font-weight:600;">${a.present}</td>
+    <td style="color:var(--stat-dn);">${a.absent}</td>
+    <td style="color:#fbbf24;">${a.halfDay}</td>
+    <td>${a.avgHours}h</td>
+    <td style="font-weight:600;">${a.totalHours}h</td>
+    <td>
+      <div style="display:flex;align-items:center;gap:.5rem;">
+        <div class="progress" style="width:80px;"><div class="progress-fill" style="width:${Math.round(a.present/a.tracked*100)}%"></div></div>
+        <span style="font-size:.78rem;font-weight:600;">${Math.round(a.present/a.tracked*100)}%</span>
+      </div>
+    </td>
+  </tr>`).join('');
+}
+ 
+function renderPerformance(){
+  const el=document.getElementById('perfBody');
+  if(!el)return;
+  el.innerHTML=performances.map(p=>{
+    const overall=((p.tech+p.comm+p.team+p.lead)/4).toFixed(2);
+    return`<tr>
+      <td style="font-weight:500;color:var(--text-primary);">${p.emp}</td>
+      <td><span class="badge badge-muted">${p.dept}</span></td>
+      <td><span class="badge badge-blue">${p.period}</span></td>
+      <td style="text-align:center;">${p.tech}</td>
+      <td style="text-align:center;">${p.comm}</td>
+      <td style="text-align:center;">${p.team}</td>
+      <td style="text-align:center;">${p.lead}</td>
+      <td style="font-weight:700;color:var(--accent);text-align:center;">${overall}</td>
+      <td><span class="badge badge-${p.rating==='Outstanding'?'green':p.rating.includes('Exceeds')?'blue':'muted'}">${p.rating}</span></td>
+      <td><div style="display:flex;gap:.3rem;">
+        <button class="btn btn-ghost btn-sm" onclick="editReview(${p.id})">✏️</button>
+        <button class="btn btn-ghost btn-sm" style="color:var(--stat-dn)" onclick="deleteReview(${p.id})">🗑</button>
+      </div></td>
+    </tr>`;
+  }).join('');
+}
+ 
+function renderTrainings(){
+  const el=document.getElementById('trainingGrid');
+  if(!el)return;
+  const typeColors={Technical:'badge-blue','Soft Skills':'badge-pink',Compliance:'badge-amber',Leadership:'badge-purple',Safety:'badge-red'};
+  el.innerHTML=trainings.map(t=>`
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:.75rem;">
+        <div class="card-title" style="margin-bottom:0;">${t.name}</div>
+        <span class="badge ${typeColors[t.type]||'badge-muted'}">${t.type}</span>
+      </div>
+      <div style="display:flex;gap:.75rem;margin-bottom:.75rem;flex-wrap:wrap;">
+        <span style="font-size:.78rem;color:var(--text-muted);">🕐 ${t.duration}h</span>
+        <span style="font-size:.78rem;color:var(--text-muted);">💻 ${t.mode}</span>
+        <span style="font-size:.78rem;color:var(--text-muted);">₹${t.cost.toLocaleString('en-IN')}/person</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.4rem;">
+        <span style="font-size:.75rem;color:var(--text-muted);">Completion: ${t.completed}/${t.enrolled}</span>
+        <span style="font-size:.75rem;font-weight:600;color:${t.completed===t.enrolled&&t.enrolled>0?'var(--stat-up)':'var(--accent)'};">${t.enrolled>0?Math.round(t.completed/t.enrolled*100):0}%</span>
+      </div>
+      <div class="progress"><div class="progress-fill" style="width:${t.enrolled>0?Math.round(t.completed/t.enrolled*100):0}%"></div></div>
+      <div style="display:flex;gap:.5rem;margin-top:.75rem;">
+        <button class="btn btn-ghost btn-sm" style="flex:1;justify-content:center;" onclick="editTraining(${t.id})">✏️ Edit</button>
+        <button class="btn btn-ghost btn-sm" style="color:var(--stat-dn)" onclick="deleteTraining(${t.id})">🗑</button>
+      </div>
+    </div>
+  `).join('');
+}
+ 
+function renderAssets(){
+  const el=document.getElementById('assetBody');
+  if(!el)return;
+  const today=new Date();
+  el.innerHTML=assets.map(a=>{
+    const wDate=a.warranty&&a.warranty!=='-'?new Date(a.warranty):null;
+    const days=wDate?Math.round((wDate-today)/86400000):null;
+    const wBadge=!wDate?'badge-muted':days<0?'badge-red':days<90?'badge-amber':'badge-green';
+    const wText=!wDate?'N/A':days<0?`Expired ${Math.abs(days)}d ago`:days<90?`${days}d left`:`${a.warranty}`;
+    return`<tr>
+      <td style="font-weight:500;color:var(--text-primary);">${a.name}</td>
+      <td><span class="badge badge-muted">${a.type}</span></td>
+      <td style="font-family:monospace;font-size:.78rem;color:var(--text-muted);">${a.serial}</td>
+      <td>${a.assignedTo}</td>
+      <td style="font-weight:600;">₹${a.cost.toLocaleString('en-IN')}</td>
+      <td><span class="badge badge-${a.condition==='New'?'green':a.condition==='Good'?'blue':a.condition==='Fair'?'amber':'red'}">${a.condition}</span></td>
+      <td><span class="badge ${wBadge}">${wText}</span></td>
+      <td><div style="display:flex;gap:.3rem;">
+        <button class="btn btn-ghost btn-sm" onclick="editAsset(${a.id})">✏️</button>
+        <button class="btn btn-ghost btn-sm" style="color:var(--stat-dn)" onclick="deleteAsset(${a.id})">🗑</button>
+      </div></td>
+    </tr>`;
+  }).join('');
+}
+ 
+function renderProjects(){
+  const el=document.getElementById('projectsGrid');
+  if(!el)return;
+  const priColor={Critical:'badge-red',High:'badge-pink',Medium:'badge-amber',Low:'badge-muted'};
+  const statusColor={Active:'badge-green',Completed:'badge-blue',Planning:'badge-purple','On Hold':'badge-amber'};
+  el.innerHTML=projects.map(p=>`
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:.5rem;">
+        <div class="card-title" style="margin-bottom:0;font-size:.95rem;">${p.name}</div>
+        <span class="badge ${priColor[p.priority]||'badge-muted'}">${p.priority}</span>
+      </div>
+      <div style="font-size:.8rem;color:var(--text-muted);margin-bottom:.75rem;">${p.dept}</div>
+      <div style="display:flex;gap:.75rem;justify-content:space-between;align-items:center;">
+        <span class="badge ${statusColor[p.status]||'badge-muted'}">${p.status}</span>
+        <span style="font-size:.8rem;color:var(--text-muted);">👥 ${p.team} members</span>
+        <span style="font-size:.85rem;font-weight:700;color:var(--accent);">₹${(p.budget/100000).toFixed(1)}L</span>
+      </div>
+    </div>
+  `).join('');
+}
+ 
+function renderDonations(){
+  const el=document.getElementById('donationBody');
+  if(!el)return;
+  el.innerHTML=donations.map((d,i)=>`<tr>
+    <td><div style="font-weight:500;color:var(--text-primary);">${d.donor}</div></td>
+    <td style="font-weight:700;color:var(--accent);">₹${d.amount.toLocaleString('en-IN')}</td>
+    <td><span class="badge badge-blue">${d.campaign}</span></td>
+    <td><span class="badge badge-muted">${d.method}</span></td>
+    <td style="font-size:.82rem;color:var(--text-muted);">${d.date}</td>
+    <td><span class="badge badge-${d.status==='Confirmed'?'green':'amber'}">${d.status}</span></td>
+    <td><div style="display:flex;gap:.3rem;">
+      <button class="btn btn-ghost btn-sm" onclick="showToast('Receipt #RCP-${String(1000+i).padStart(4,'0')} generated!','success')">🧾</button>
+      <button class="btn btn-ghost btn-sm" onclick="editDonation(${d.id})">✏️</button>
+      <button class="btn btn-ghost btn-sm" style="color:var(--stat-dn)" onclick="deleteDonation(${d.id})">🗑</button>
+    </div></td>
+  </tr>`).join('');
+}
+ 
+function renderCampaigns(){
+  const el=document.getElementById('campaignsGrid');
+  if(!el)return;
+  el.innerHTML=campaigns.map(c=>{
+    const pct=Math.round(c.raised/c.goal*100);
+    return`<div class="campaign-card">
+      <div class="campaign-img">${c.icon}</div>
+      <div class="campaign-body">
+        <div class="campaign-title">${c.name}</div>
+        <div class="campaign-desc">${c.desc}</div>
+        <div style="display:flex;justify-content:space-between;margin-bottom:.4rem;">
+          <span style="font-size:.78rem;color:var(--text-muted);">₹${(c.raised/100000).toFixed(1)}L raised</span>
+          <span style="font-size:.78rem;font-weight:700;color:${pct>=100?'var(--stat-up)':'var(--accent)'};">${pct}%</span>
+        </div>
+        <div class="progress"><div class="progress-fill" style="width:${Math.min(pct,100)}%"></div></div>
+        <div class="campaign-meta">
+          <span>Goal: ₹${(c.goal/100000).toFixed(1)}L</span>
+          <span class="badge badge-${c.status==='Active'?'green':'blue'}">${c.status}</span>
+        </div>
+        <div style="display:flex;gap:.5rem;margin-top:.75rem;">
+          <button class="btn btn-primary btn-sm" style="flex:1;justify-content:center;" onclick="openAddModal('addDonationModal')">💝 Donate</button>
+          <button class="btn btn-ghost btn-sm" onclick="editCampaign(${c.id})">✏️</button>
+          <button class="btn btn-ghost btn-sm" style="color:var(--stat-dn)" onclick="deleteCampaign(${c.id})">🗑</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+ 
+function renderDashboard(){
+  // Dept chart
+  const dc=document.getElementById('deptChart');
+  if(dc){
+    const depts2=[
+      {name:'Eng',count:11},
+      {name:'HR',count:3},
+      {name:'Finance',count:3},
+      {name:'Marketing',count:2},
+      {name:'Ops',count:2},
+      {name:'R&D',count:2},
+      {name:'Sales',count:3},
+      {name:'IT',count:2},
+      {name:'Legal',count:2},
+      {name:'CS',count:1},
+    ];
+    const max=11;
+    dc.innerHTML=`<div style="display:flex;align-items:flex-end;gap:6px;height:100px;">
+      ${depts2.map(d=>`<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;">
+        <span style="font-size:.65rem;color:var(--text-muted);">${d.count}</span>
+        <div style="width:100%;height:${Math.round(d.count/max*80)}px;border-radius:4px 4px 0 0;background:linear-gradient(180deg,var(--accent),var(--accent2));opacity:.8;"></div>
+        <span style="font-size:.6rem;color:var(--text-muted);">${d.name}</span>
+      </div>`).join('')}
+    </div>`;
+  }
+  // Salary chart
+  const sc=document.getElementById('salaryChart');
+  const sl=document.getElementById('salaryLabels');
+  if(sc&&sl){
+    const months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    const vals=[21.2,21.2,21.5,21.5,21.8,21.8,22.0,22.0,22.1,22.2,22.4,22.4];
+    const max2=Math.max(...vals);
+    sc.innerHTML=vals.map((v,i)=>`<div title="₹${v}L" style="flex:1;height:${Math.round(v/max2*70)}px;border-radius:4px 4px 0 0;background:linear-gradient(180deg,var(--accent),var(--accent2));opacity:${0.5+i*0.04};"></div>`).join('');
+    sl.innerHTML=months.map(m=>`<div style="flex:1;font-size:.6rem;color:var(--text-muted);text-align:center;">${m}</div>`).join('');
+  }
+  // Recent activity
+  const ra=document.getElementById('recentActivity');
+  if(ra){
+    const acts=[
+      {icon:'💰',text:'Payroll processed for Nov 2024',time:'2h ago',color:'badge-green'},
+      {icon:'👤',text:'Aditya Kulkarni joined as Cloud Architect',time:'5h ago',color:'badge-blue'},
+      {icon:'🎯',text:'Education Scholarship at 81% of goal',time:'1d ago',color:'badge-amber'},
+      {icon:'✅',text:'Rohan Verma completed GCP certification',time:'2d ago',color:'badge-green'},
+      {icon:'📋',text:'Q4 performance reviews initiated',time:'3d ago',color:'badge-purple'},
+    ];
+    ra.innerHTML=acts.map(a=>`<div style="display:flex;align-items:center;gap:.75rem;padding:.6rem 0;border-bottom:1px solid var(--border);">
+      <span style="font-size:1.1rem;">${a.icon}</span>
+      <div style="flex:1;font-size:.83rem;color:var(--text-secondary);">${a.text}</div>
+      <span style="font-size:.72rem;color:var(--text-muted);white-space:nowrap;">${a.time}</span>
+    </div>`).join('');
+  }
+  // Top performers
+  const tp=document.getElementById('topPerformers');
+  if(tp){
+    const tops=performances.filter(p=>p.period==='2023-Annual').sort((a,b)=>((b.tech+b.comm+b.team+b.lead)-(a.tech+a.comm+a.team+a.lead))).slice(0,5);
+    tp.innerHTML=tops.map((p,i)=>`<div style="display:flex;align-items:center;gap:.75rem;padding:.6rem 0;border-bottom:1px solid var(--border);">
+      <span style="font-size:1rem;font-weight:800;color:${i<3?'var(--accent)':'var(--text-muted)'};">#${i+1}</span>
+      <div class="avatar avatar-sm">${p.emp.split(' ').map(n=>n[0]).join('').slice(0,2)}</div>
+      <div style="flex:1;">
+        <div style="font-size:.85rem;font-weight:500;color:var(--text-primary);">${p.emp}</div>
+        <div style="font-size:.72rem;color:var(--text-muted);">${p.dept}</div>
+      </div>
+      <span style="font-size:.9rem;font-weight:700;color:var(--accent);">${((p.tech+p.comm+p.team+p.lead)/4).toFixed(1)}</span>
+    </div>`).join('');
+  }
+}
+ 
+function renderReports(){
+  const rl=document.getElementById('reportsList');
+  if(rl){
+    const reports=[
+      {name:'Employee Master Report',desc:'All employee details, salary, band'},
+      {name:'Payroll Summary',desc:'Department-wise payroll breakdown'},
+      {name:'Leave Analysis',desc:'Leave taken by type per employee'},
+      {name:'Training Gap Analysis',desc:'Employees without any training'},
+      {name:'Asset Warranty Report',desc:'Assets expiring in 90 days'},
+      {name:'Donation Impact Report',desc:'Campaign-wise donation summary'},
+      {name:'Performance Leaderboard',desc:'Ranked by overall score'},
+      {name:'Org Chart Export',desc:'Hierarchical reporting structure'},
+    ];
+    rl.innerHTML=reports.map(r=>`<div style="display:flex;align-items:center;justify-content:space-between;padding:.6rem 0;border-bottom:1px solid var(--border);">
+      <div><div style="font-size:.875rem;font-weight:500;color:var(--text-primary);">${r.name}</div>
+      <div style="font-size:.75rem;color:var(--text-muted);">${r.desc}</div></div>
+      <button class="btn btn-ghost btn-sm" onclick="showToast('${r.name} exported!','success')">⬇ Export</button>
+    </div>`).join('');
+  }
+  const br=document.getElementById('budgetReport');
+  if(br){
+    const depts3=[
+      {n:'Engineering',budget:250,payroll:104.3},
+      {n:'Finance',budget:80,payroll:51.6},
+      {n:'R&D',budget:180,payroll:29.2},
+      {n:'Sales',budget:75,payroll:37.8},
+      {n:'Operations',budget:100,payroll:30.1},
+    ];
+    br.innerHTML=depts3.map(d=>{
+      const pct=Math.round(d.payroll/d.budget*100);
+      return`<div style="margin-bottom:.75rem;">
+        <div style="display:flex;justify-content:space-between;margin-bottom:.25rem;">
+          <span style="font-size:.82rem;color:var(--text-secondary);">${d.n}</span>
+          <span style="font-size:.78rem;color:var(--text-muted);">₹${d.payroll}L / ₹${d.budget}L (${pct}%)</span>
+        </div>
+        <div class="progress"><div class="progress-fill" style="width:${pct}%;background:${pct>70?'var(--accent)':'linear-gradient(90deg,var(--accent),var(--accent2))'}"></div></div>
+      </div>`;
+    }).join('');
+  }
+  const tr=document.getElementById('trainingReport');
+  if(tr){
+    const deptT=[
+      {n:'Engineering',total:11,trained:9,rate:82},
+      {n:'Human Resources',total:3,trained:3,rate:100},
+      {n:'Finance',total:3,trained:3,rate:100},
+      {n:'R&D',total:2,trained:2,rate:100},
+      {n:'Sales',total:3,trained:3,rate:100},
+      {n:'IT Support',total:2,trained:2,rate:100},
+      {n:'Legal',total:2,trained:2,rate:100},
+      {n:'Marketing',total:2,trained:1,rate:50},
+      {n:'Operations',total:2,trained:2,rate:100},
+      {n:'Customer Success',total:1,trained:0,rate:0},
+    ];
+    tr.innerHTML=`<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:.75rem;margin-top:.5rem;">
+      ${deptT.map(d=>`<div style="background:var(--bg-card2);border-radius:12px;padding:.85rem;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.5rem;">
+          <span style="font-size:.85rem;font-weight:500;">${d.n}</span>
+          <span style="font-size:.8rem;font-weight:700;color:${d.rate===100?'var(--stat-up)':d.rate>50?'var(--accent)':'var(--stat-dn)'};">${d.rate}%</span>
+        </div>
+        <div class="progress"><div class="progress-fill" style="width:${d.rate}%;background:${d.rate===100?'var(--stat-up)':d.rate>50?'linear-gradient(90deg,var(--accent),var(--accent2))':'var(--stat-dn)'}"></div></div>
+        <div style="font-size:.72rem;color:var(--text-muted);margin-top:.3rem;">${d.trained}/${d.total} employees trained</div>
+      </div>`).join('')}
+    </div>`;
+  }
+}
+ 
+function renderAnalytics(){
+  const bc=document.getElementById('bandChart');
+  if(bc){
+    const bands=[{b:'L1',m:2,f:2},{b:'L2',m:2,f:2},{b:'L3',m:5,f:4},{b:'L4',m:5,f:4},{b:'L5',m:5,f:1},{b:'L6',m:0,f:0},{b:'L7',m:1,f:0}];
+    bc.innerHTML=`<div style="display:flex;align-items:flex-end;gap:8px;height:100px;margin-top:.5rem;">
+      ${bands.map(b=>`<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;">
+        <div style="width:100%;height:${b.m*8}px;border-radius:3px 3px 0 0;background:var(--accent);opacity:.8;"></div>
+        <div style="width:100%;height:${b.f*8}px;border-radius:3px 3px 0 0;background:var(--accent2);opacity:.7;"></div>
+        <span style="font-size:.65rem;color:var(--text-muted);">${b.b}</span>
+      </div>`).join('')}
+    </div>
+    <div style="display:flex;gap:1rem;margin-top:.5rem;">
+      <span style="font-size:.72rem;color:var(--text-muted);display:flex;align-items:center;gap:.3rem;"><span style="width:10px;height:10px;border-radius:2px;background:var(--accent);display:inline-block;"></span>Male</span>
+      <span style="font-size:.72rem;color:var(--text-muted);display:flex;align-items:center;gap:.3rem;"><span style="width:10px;height:10px;border-radius:2px;background:var(--accent2);display:inline-block;"></span>Female</span>
+    </div>`;
+  }
+  const ec=document.getElementById('empTypeChart');
+  if(ec){
+    const types=[{label:'Full-Time',count:28,pct:93,color:'var(--accent)'},{label:'Contract',count:1,pct:4,color:'var(--accent2)'},{label:'Part-Time',count:1,pct:3,color:'var(--text-muted)'}];
+    ec.innerHTML=`<div style="display:flex;flex-direction:column;gap:.6rem;margin-top:.5rem;">
+      ${types.map(t=>`<div>
+        <div style="display:flex;justify-content:space-between;margin-bottom:.25rem;">
+          <span style="font-size:.83rem;">${t.label}</span>
+          <span style="font-size:.83rem;font-weight:600;">${t.count} (${t.pct}%)</span>
+        </div>
+        <div class="progress"><div class="progress-fill" style="width:${t.pct}%;background:${t.color}"></div></div>
+      </div>`).join('')}
+    </div>`;
+  }
+}
+ 
+function renderDonationCharts(){
+  const dc=document.getElementById('donationChart');
+  if(dc){
+    const months2=['Jan','Feb','Mar','Apr','May','Jun','Jul'];
+    const vals2=[30000,22000,12000,37500,6000,20000,100000];
+    const max3=Math.max(...vals2);
+    dc.innerHTML=`<div style="display:flex;align-items:flex-end;gap:6px;height:80px;">
+      ${vals2.map((v,i)=>`<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;">
+        <span style="font-size:.62rem;color:var(--text-muted);">₹${(v/1000).toFixed(0)}K</span>
+        <div style="width:100%;height:${Math.round(v/max3*60)}px;border-radius:4px 4px 0 0;background:linear-gradient(180deg,var(--accent),var(--accent2));opacity:.8;"></div>
+        <span style="font-size:.62rem;color:var(--text-muted);">${months2[i]}</span>
+      </div>`).join('')}
+    </div>`;
+  }
+  const cp=document.getElementById('campaignProgress');
+  if(cp){
+    cp.innerHTML=campaigns.filter(c=>c.status==='Active').map(c=>{
+      const pct=Math.round(c.raised/c.goal*100);
+      return`<div style="margin-bottom:.75rem;">
+        <div style="display:flex;justify-content:space-between;margin-bottom:.25rem;">
+          <span style="font-size:.82rem;">${c.icon} ${c.name}</span>
+          <span style="font-size:.78rem;font-weight:700;color:var(--accent);">${pct}%</span>
+        </div>
+        <div class="progress"><div class="progress-fill" style="width:${Math.min(pct,100)}%"></div></div>
+        <div style="font-size:.72rem;color:var(--text-muted);margin-top:.2rem;">₹${(c.raised/1000).toFixed(0)}K / ₹${(c.goal/1000).toFixed(0)}K</div>
+      </div>`;
+    }).join('');
+  }
+}
+ 
+function renderNotifs(){
+  const el=document.getElementById('notifList');
+  if(!el)return;
+  el.innerHTML=notifications.map(n=>`<div style="display:flex;align-items:flex-start;gap:.75rem;padding:.85rem 0;border-bottom:1px solid var(--border);">
+    <span style="font-size:1.2rem;">${n.icon}</span>
+    <div style="flex:1;">
+      <div style="font-size:.85rem;color:var(--text-primary);">${n.text}</div>
+      <div style="font-size:.72rem;color:var(--text-muted);margin-top:.2rem;">${n.time}</div>
+    </div>
+  </div>`).join('');
+}
+ 
+function renderAudit(){
+  const el=document.getElementById('auditList');
+  if(!el)return;
+  el.innerHTML=auditLogs.map(a=>`<div style="padding:.75rem 0;border-bottom:1px solid var(--border);">
+    <div style="display:flex;justify-content:space-between;margin-bottom:.25rem;">
+      <span class="badge badge-pink">${a.action}</span>
+      <span style="font-size:.72rem;color:var(--text-muted);">${a.time}</span>
+    </div>
+    <div style="font-size:.82rem;color:var(--text-secondary);">${a.desc}</div>
+    <div style="font-size:.72rem;color:var(--text-muted);margin-top:.2rem;">By: ${a.user} · Table: ${a.table}</div>
+  </div>`).join('');
+}
+ 
+// ============ UI FUNCTIONS ============
+function showPage(page, navBtn, sideBtn){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  const el=document.getElementById('page-'+page);
+  if(el)el.classList.add('active');
+ 
+  if(navBtn){
+    document.querySelectorAll('.nav-link').forEach(n=>n.classList.remove('active'));
+    navBtn.classList.add('active');
+  }
+  if(sideBtn){
+    document.querySelectorAll('.sidebar-item').forEach(s=>s.classList.remove('active'));
+    sideBtn.classList.add('active');
+  }
+ 
+  // Render page content
+  if(page==='employees')renderEmployees(employees);
+  if(page==='departments')renderDepts();
+  if(page==='payroll')renderPayroll();
+  if(page==='leave')renderLeave('all');
+  if(page==='attendance')renderAttendance();
+  if(page==='performance')renderPerformance();
+  if(page==='training')renderTrainings();
+  if(page==='assets')renderAssets();
+  if(page==='projects')renderProjects();
+  if(page==='donations'){renderDonations();renderDonationCharts();}
+  if(page==='campaigns')renderCampaigns();
+  if(page==='reports')renderReports();
+  if(page==='analytics')renderAnalytics();
+}
+ 
+function openModal(id){
+  document.getElementById(id).classList.add('open');
+  if(id==='notifModal')renderNotifs();
+  if(id==='auditModal')renderAudit();
+}
+function closeModal(id){document.getElementById(id).classList.remove('open');}
+document.querySelectorAll('.modal-backdrop').forEach(m=>{
+  m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('open');});
+});
+ 
+function showToast(msg,type='info'){
+  const tc=document.getElementById('toastContainer');
+  const t=document.createElement('div');
+  t.className=`toast ${type}`;
+  const icons={success:'✅',error:'❌',info:'💡',warning:'⚠️'};
+  t.innerHTML=`<span>${icons[type]||'💡'}</span><span>${msg}</span>`;
+  tc.appendChild(t);
+  setTimeout(()=>{t.style.opacity='0';t.style.transform='translateX(20px)';setTimeout(()=>t.remove(),300);},3000);
+}
+ 
+function toggleTheme(){
+  const html=document.documentElement;
+  const isDark=html.getAttribute('data-theme')==='dark';
+  html.setAttribute('data-theme',isDark?'light':'dark');
+  document.getElementById('themeBtn').textContent=isDark?'🌙':'☀️';
+}
+ 
+function doLogin(){
+  document.getElementById('loginPage').style.display='none';
+  document.getElementById('app').style.display='block';
+  document.getElementById('heroDate').textContent=new Date().toLocaleDateString('en-IN',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+  renderDashboard();
+  renderEmployees(employees);
+  showToast('Welcome back, James Borg!','success');
+}
+ 
+function doLogout(){
+  document.getElementById('app').style.display='none';
+  document.getElementById('loginPage').style.display='flex';
+  showToast('Signed out successfully','info');
+}
+ 
+function saveEmployee(){
+  const id = document.getElementById('empEditId').value;
+  const fname = document.getElementById('empFirstName').value.trim();
+  const lname = document.getElementById('empLastName').value.trim();
+  if(!fname||!lname){showToast('Please enter first and last name','error');return;}
+  const name = fname+' '+lname;
+  const emp = {
+    id: id ? parseInt(id) : Date.now(),
+    name,
+    email: document.getElementById('empEmail').value.trim()||name.toLowerCase().replace(' ','.')+`@company.com`,
+    dept: document.getElementById('empDept').value,
+    band: document.getElementById('empBand').value,
+    title: document.getElementById('empTitle').value.trim()||'Employee',
+    net: parseInt(document.getElementById('empSalary').value)||75000,
+    location: document.getElementById('empLocation').value.trim()||'India',
+    status: document.getElementById('empStatus').value,
+    gender:'M', skills:[]
+  };
+  if(id){
+    const idx = employees.findIndex(e=>e.id===emp.id);
+    if(idx>-1) employees[idx]=emp;
+    addAuditLog('EMP_UPDATED','Employee','james.borg',`Updated ${emp.name}`);
+    showToast(`${emp.name} updated successfully!`,'success');
+  } else {
+    employees.push(emp);
+    addAuditLog('EMP_ADDED','Employee','james.borg',`Added ${emp.name} to ${emp.dept}`);
+    showToast(`${emp.name} added successfully!`,'success');
+  }
+  saveData();
+  closeModal('addEmpModal');
+  renderEmployees(employees);
+  renderDashboard();
+}
+ 
+function editEmployee(id){
+  const e = employees.find(x=>x.id===id);
+  if(!e)return;
+  const [fn,...rest]=e.name.split(' ');
+  document.getElementById('empEditId').value=e.id;
+  document.getElementById('empFirstName').value=fn;
+  document.getElementById('empLastName').value=rest.join(' ');
+  document.getElementById('empEmail').value=e.email||'';
+  document.getElementById('empDept').value=e.dept;
+  document.getElementById('empBand').value=e.band;
+  document.getElementById('empTitle').value=e.title;
+  document.getElementById('empSalary').value=e.net;
+  document.getElementById('empLocation').value=e.location||'';
+  document.getElementById('empStatus').value=e.status;
+  document.querySelector('#addEmpModal .modal-title').textContent='Edit Employee';
+  document.getElementById('empSaveBtn').textContent='Save Changes';
+  openModal('addEmpModal');
+}
+ 
+function deleteEmployee(id){
+  if(!confirm('Delete this employee? This cannot be undone.'))return;
+  const emp = employees.find(e=>e.id===id);
+  const idx = employees.findIndex(e=>e.id===id);
+  if(idx>-1){employees.splice(idx,1);}
+  addAuditLog('EMP_DELETED','Employee','james.borg',`Deleted ${emp?emp.name:'employee'}`);
+  saveData();
+  showToast('Employee deleted','error');
+  renderEmployees(employees);
+  renderDashboard();
+}
+ 
+function saveDonation(){
+  const id = document.getElementById('donEditId').value;
+  const donor = document.getElementById('donDonor').value.trim();
+  const amount = parseInt(document.getElementById('donAmount').value);
+  if(!donor||!amount){showToast('Donor and amount required','error');return;}
+  const don = {
+    id: id ? parseInt(id) : Date.now(),
+    donor,
+    amount,
+    campaign: document.getElementById('donCampaign').value,
+    method: document.getElementById('donMethod').value,
+    date: document.getElementById('donDate').value || new Date().toISOString().slice(0,10),
+    status: document.getElementById('donStatus').value
+  };
+  if(id){
+    const idx = donations.findIndex(d=>d.id===don.id);
+    if(idx>-1) donations[idx]=don;
+    showToast('Donation updated!','success');
+  } else {
+    donations.push(don);
+    addAuditLog('DONATION_RECORDED','Donation','hr.admin',`₹${amount.toLocaleString('en-IN')} from ${donor}`);
+    showToast('Donation recorded! Receipt generated.','success');
+  }
+  saveData();
+  closeModal('addDonationModal');
+  renderDonations();
+}
+ 
+function editDonation(id){
+  const d = donations.find(x=>x.id===id);
+  if(!d)return;
+  document.getElementById('donEditId').value=d.id;
+  document.getElementById('donDonor').value=d.donor;
+  document.getElementById('donAmount').value=d.amount;
+  document.getElementById('donCampaign').value=d.campaign;
+  document.getElementById('donMethod').value=d.method;
+  document.getElementById('donDate').value=d.date;
+  document.getElementById('donStatus').value=d.status;
+  document.querySelector('#addDonationModal .modal-title').textContent='Edit Donation';
+  document.getElementById('donSaveBtn').textContent='Save Changes';
+  openModal('addDonationModal');
+}
+ 
+function deleteDonation(id){
+  if(!confirm('Delete this donation record?'))return;
+  const idx=donations.findIndex(d=>d.id===id);
+  if(idx>-1)donations.splice(idx,1);
+  saveData();
+  showToast('Donation deleted','error');
+  renderDonations();
+}
+ 
+function saveCampaign(){
+  const id = document.getElementById('campEditId').value;
+  const name = document.getElementById('campName').value.trim();
+  if(!name){showToast('Campaign name required','error');return;}
+  const camp = {
+    id: id ? parseInt(id) : Date.now(),
+    name,
+    desc: document.getElementById('campDesc').value.trim(),
+    goal: parseInt(document.getElementById('campGoal').value)||100000,
+    raised: 0,
+    icon: document.getElementById('campIcon').value||'🎯',
+    category: document.getElementById('campCategory').value,
+    status: 'Active',
+    end: document.getElementById('campEnd').value||'2025-12-31'
+  };
+  if(id){
+    const idx=campaigns.findIndex(c=>c.id===camp.id);
+    if(idx>-1){camp.raised=campaigns[idx].raised;campaigns[idx]=camp;}
+    showToast('Campaign updated!','success');
+  } else {
+    campaigns.push(camp);
+    addAuditLog('CAMPAIGN_CREATED','Campaign','james.borg',`Launched ${name}`);
+    showToast('Campaign launched successfully!','success');
+  }
+  saveData();
+  closeModal('addCampaignModal');
+  renderCampaigns();
+}
+ 
+function editCampaign(id){
+  const c = campaigns.find(x=>x.id===id);
+  if(!c)return;
+  document.getElementById('campEditId').value=c.id;
+  document.getElementById('campName').value=c.name;
+  document.getElementById('campDesc').value=c.desc||'';
+  document.getElementById('campGoal').value=c.goal;
+  document.getElementById('campIcon').value=c.icon||'🎯';
+  document.getElementById('campCategory').value=c.category;
+  document.getElementById('campEnd').value=c.end||'';
+  document.querySelector('#addCampaignModal .modal-title').textContent='Edit Campaign';
+  document.getElementById('campSaveBtn').textContent='Save Changes';
+  openModal('addCampaignModal');
+}
+ 
+function deleteCampaign(id){
+  if(!confirm('Delete this campaign?'))return;
+  const idx=campaigns.findIndex(c=>c.id===id);
+  if(idx>-1)campaigns.splice(idx,1);
+  saveData();
+  showToast('Campaign deleted','error');
+  renderCampaigns();
+}
+ 
+function applyLeave(){
+  const id = document.getElementById('leaveEditId').value;
+  const emp = document.getElementById('leaveEmp').value;
+  const from = document.getElementById('leaveFrom').value;
+  const to = document.getElementById('leaveTo').value;
+  if(!from||!to){showToast('Please select dates','error');return;}
+  const d1=new Date(from),d2=new Date(to);
+  const days=Math.max(1,Math.round((d2-d1)/(86400000))+1);
+  const req = {
+    id: id ? parseInt(id) : Date.now(),
+    emp,
+    type: document.getElementById('leaveType').value,
+    from, to, days,
+    reason: document.getElementById('leaveReason').value.trim()||'Personal',
+    status:'Pending'
+  };
+  if(id){
+    const idx=leaveRequests.findIndex(l=>l.id===req.id);
+    if(idx>-1){req.status=leaveRequests[idx].status;leaveRequests[idx]=req;}
+    showToast('Leave request updated!','success');
+  } else {
+    leaveRequests.push(req);
+    showToast('Leave request submitted!','success');
+  }
+  saveData();
+  closeModal('applyLeaveModal');
+  renderLeave('all');
+}
+ 
+function editLeave(id){
+  const l = leaveRequests.find(x=>x.id===id);
+  if(!l)return;
+  document.getElementById('leaveEditId').value=l.id;
+  document.getElementById('leaveEmp').value=l.emp;
+  document.getElementById('leaveType').value=l.type;
+  document.getElementById('leaveFrom').value=l.from;
+  document.getElementById('leaveTo').value=l.to;
+  document.getElementById('leaveReason').value=l.reason;
+  document.querySelector('#applyLeaveModal .modal-title').textContent='Edit Leave Request';
+  document.getElementById('leaveSaveBtn').textContent='Save Changes';
+  openModal('applyLeaveModal');
+}
+ 
+function deleteLeave(id){
+  if(!confirm('Delete this leave request?'))return;
+  const idx=leaveRequests.findIndex(l=>l.id===id);
+  if(idx>-1)leaveRequests.splice(idx,1);
+  saveData();
+  showToast('Leave request deleted','error');
+  renderLeave('all');
+}
+ 
+function saveAsset(){
+  const id = document.getElementById('assetEditId').value;
+  const name = document.getElementById('assetName').value.trim();
+  if(!name){showToast('Asset name required','error');return;}
+  const asset = {
+    id: id ? parseInt(id) : Date.now(),
+    name,
+    type: document.getElementById('assetType').value,
+    serial: document.getElementById('assetSerial').value.trim()||'N/A',
+    assignedTo: document.getElementById('assetAssigned').value.trim()||'-',
+    condition: document.getElementById('assetCondition').value,
+    cost: parseInt(document.getElementById('assetCost').value)||0,
+    warranty: document.getElementById('assetWarranty').value||'-'
+  };
+  if(id){
+    const idx=assets.findIndex(a=>a.id===asset.id);
+    if(idx>-1)assets[idx]=asset;
+    showToast('Asset updated!','success');
+  } else {
+    assets.push(asset);
+    addAuditLog('ASSET_ADDED','Asset','system',`Added ${name}`);
+    showToast('Asset added!','success');
+  }
+  saveData();
+  closeModal('addAssetModal');
+  renderAssets();
+}
+ 
+function editAsset(id){
+  const a = assets.find(x=>x.id===id);
+  if(!a)return;
+  document.getElementById('assetEditId').value=a.id;
+  document.getElementById('assetName').value=a.name;
+  document.getElementById('assetType').value=a.type;
+  document.getElementById('assetSerial').value=a.serial||'';
+  document.getElementById('assetAssigned').value=a.assignedTo||'';
+  document.getElementById('assetCondition').value=a.condition||'Good';
+  document.getElementById('assetCost').value=a.cost||'';
+  document.getElementById('assetWarranty').value=a.warranty&&a.warranty!=='-'?a.warranty:'';
+  document.querySelector('#addAssetModal .modal-title').textContent='Edit Asset';
+  document.getElementById('assetSaveBtn').textContent='Save Changes';
+  openModal('addAssetModal');
+}
+ 
+function deleteAsset(id){
+  if(!confirm('Delete this asset?'))return;
+  const idx=assets.findIndex(a=>a.id===id);
+  if(idx>-1)assets.splice(idx,1);
+  saveData();
+  showToast('Asset deleted','error');
+  renderAssets();
+}
+ 
+function saveReview(){
+  const id = document.getElementById('reviewEditId').value;
+  const emp = document.getElementById('reviewEmp').value;
+  const tech=parseInt(document.getElementById('reviewTech').value)||7;
+  const comm=parseInt(document.getElementById('reviewComm').value)||7;
+  const team=parseInt(document.getElementById('reviewTeam').value)||7;
+  const lead=parseInt(document.getElementById('reviewLead').value)||7;
+  const rev = {
+    id: id ? parseInt(id) : Date.now(),
+    emp, dept: document.getElementById('reviewDept').value||'Unknown',
+    period: document.getElementById('reviewPeriod').value||'2024-Annual',
+    tech, comm, team, lead,
+    rating: document.getElementById('reviewRating').value
+  };
+  if(id){
+    const idx=performances.findIndex(p=>p.id===rev.id);
+    if(idx>-1)performances[idx]=rev;
+    showToast('Review updated!','success');
+  } else {
+    performances.push(rev);
+    showToast('Review saved!','success');
+  }
+  saveData();
+  closeModal('addReviewModal');
+  renderPerformance();
+}
+ 
+function deleteReview(id){
+  if(!confirm('Delete this review?'))return;
+  const idx=performances.findIndex(p=>p.id===id);
+  if(idx>-1)performances.splice(idx,1);
+  saveData();
+  showToast('Review deleted','error');
+  renderPerformance();
+}
+ 
+function saveTraining(){
+  const id = document.getElementById('trainingEditId').value;
+  const name = document.getElementById('trainingName').value.trim();
+  if(!name){showToast('Training name required','error');return;}
+  const tr = {
+    id: id ? parseInt(id) : Date.now(),
+    name,
+    type: document.getElementById('trainingType').value,
+    mode: document.getElementById('trainingMode').value,
+    duration: parseInt(document.getElementById('trainingDuration').value)||8,
+    cost: parseInt(document.getElementById('trainingCost').value)||0,
+    enrolled: parseInt(document.getElementById('trainingEnrolled').value)||0,
+    completed: 0,
+    dept: document.getElementById('trainingDept').value||'General'
+  };
+  if(id){
+    const idx=trainings.findIndex(t=>t.id===tr.id);
+    if(idx>-1){tr.completed=trainings[idx].completed;trainings[idx]=tr;}
+    showToast('Training updated!','success');
+  } else {
+    trainings.push(tr);
+    showToast('Training program created!','success');
+  }
+  saveData();
+  closeModal('addTrainingModal');
+  renderTrainings();
+}
+ 
+function deleteTraining(id){
+  if(!confirm('Delete this training program?'))return;
+  const idx=trainings.findIndex(t=>t.id===id);
+  if(idx>-1)trainings.splice(idx,1);
+  saveData();
+  showToast('Training deleted','error');
+  renderTrainings();
+}
+ 
+function editTraining(id){
+  const t = trainings.find(x=>x.id===id);
+  if(!t)return;
+  document.getElementById('trainingEditId').value=t.id;
+  document.getElementById('trainingName').value=t.name;
+  document.getElementById('trainingType').value=t.type;
+  document.getElementById('trainingMode').value=t.mode;
+  document.getElementById('trainingDuration').value=t.duration;
+  document.getElementById('trainingCost').value=t.cost;
+  document.getElementById('trainingEnrolled').value=t.enrolled;
+  document.getElementById('trainingDept').value=t.dept||'';
+  document.querySelector('#addTrainingModal .modal-title').textContent='Edit Training';
+  document.getElementById('trainingSaveBtn').textContent='Save Changes';
+  openModal('addTrainingModal');
+}
+ 
+function editReview(id){
+  const p = performances.find(x=>x.id===id);
+  if(!p)return;
+  document.getElementById('reviewEditId').value=p.id;
+  document.getElementById('reviewEmp').value=p.emp;
+  document.getElementById('reviewPeriod').value=p.period;
+  document.getElementById('reviewDept').value=p.dept;
+  document.getElementById('reviewTech').value=p.tech;
+  document.getElementById('reviewComm').value=p.comm;
+  document.getElementById('reviewTeam').value=p.team;
+  document.getElementById('reviewLead').value=p.lead;
+  document.getElementById('reviewRating').value=p.rating;
+  document.querySelector('#addReviewModal .modal-title').textContent='Edit Review';
+  document.getElementById('reviewSaveBtn').textContent='Save Changes';
+  openModal('addReviewModal');
+}
+ 
+// Reset modal fields when opening in "Add" mode
+function openAddModal(modalId){
+  // Reset hidden IDs and titles
+  const resets = {
+    'addEmpModal': {hiddenId:'empEditId', title:'Add New Employee', btn:'empSaveBtn', btnText:'Add Employee', fields:['empFirstName','empLastName','empEmail','empSalary','empLocation','empTitle']},
+    'addDonationModal': {hiddenId:'donEditId', title:'Record New Donation', btn:'donSaveBtn', btnText:'💝 Record Donation', fields:['donDonor','donAmount']},
+    'addCampaignModal': {hiddenId:'campEditId', title:'Create Campaign', btn:'campSaveBtn', btnText:'🎯 Launch Campaign', fields:['campName','campDesc','campGoal','campIcon','campEnd']},
+    'applyLeaveModal': {hiddenId:'leaveEditId', title:'Apply for Leave', btn:'leaveSaveBtn', btnText:'Submit Request', fields:['leaveFrom','leaveTo','leaveReason']},
+    'addAssetModal': {hiddenId:'assetEditId', title:'Add Asset', btn:'assetSaveBtn', btnText:'Add Asset', fields:['assetName','assetSerial','assetAssigned','assetCost','assetWarranty']},
+    'addReviewModal': {hiddenId:'reviewEditId', title:'Add Performance Review', btn:'reviewSaveBtn', btnText:'Save Review', fields:['reviewPeriod','reviewDept','reviewTech','reviewComm','reviewTeam','reviewLead']},
+    'addTrainingModal': {hiddenId:'trainingEditId', title:'New Training Program', btn:'trainingSaveBtn', btnText:'Create Program', fields:['trainingName','trainingDuration','trainingCost','trainingEnrolled','trainingDept']},
+  };
+  const cfg = resets[modalId];
+  if(cfg){
+    const hidEl = document.getElementById(cfg.hiddenId);
+    if(hidEl) hidEl.value='';
+    const titleEl = document.querySelector(`#${modalId} .modal-title`);
+    if(titleEl) titleEl.textContent=cfg.title;
+    const btnEl = document.getElementById(cfg.btn);
+    if(btnEl) btnEl.textContent=cfg.btnText;
+    cfg.fields.forEach(f=>{const el=document.getElementById(f);if(el)el.value='';});
+  }
+  openModal(modalId);
+}
+ 
+function raiseSalary(){
+  showToast('Salary raise applied! Audit log updated.','success');
+  addAuditLog('SALARY_RAISE','Salary','james.borg','Bulk salary raise applied');
+  saveData();
+  closeModal('raiseSalaryModal');
+}
+ 
+function approveLeave(btn,id){
+  const req = leaveRequests.find(l=>l.id===id);
+  if(req){req.status='Approved';}
+  saveData();
+  const row=btn.closest('tr');
+  const statusCell=row.querySelector('td:nth-child(7)');
+  const actionCell=row.querySelector('td:nth-child(8)');
+  statusCell.innerHTML='<span class="badge badge-green">Approved</span>';
+  actionCell.innerHTML='<span style="font-size:.75rem;color:var(--text-muted);">-</span>';
+  showToast(`${req?req.emp:'Leave'} approved!`,'success');
+}
+ 
+function rejectLeave(btn,id){
+  const req = leaveRequests.find(l=>l.id===id);
+  if(req){req.status='Rejected';}
+  saveData();
+  const row=btn.closest('tr');
+  row.querySelector('td:nth-child(7)').innerHTML='<span class="badge badge-red">Rejected</span>';
+  row.querySelector('td:nth-child(8)').innerHTML='<span style="font-size:.75rem;color:var(--text-muted);">-</span>';
+  showToast(`${req?req.emp:'Leave'} rejected.`,'error');
+}
+</script>
+ 
+<script>
+function toggleThemeMenu(){
+  const menu = document.getElementById("themeMenu");
+  menu.style.display = menu.style.display === "flex" ? "none" : "flex";
+}
+ 
+function setTheme(theme){
+  document.documentElement.setAttribute("data-theme", theme);
+  localStorage.setItem("theme", theme);
+  document.getElementById("themeMenu").style.display = "none";
+}
+ 
+(function(){
+  const saved = localStorage.getItem("theme") || "aurora";
+  document.documentElement.setAttribute("data-theme", saved);
+})();
+</script>
+ 
+ 
+<script>
+function updateGreeting(){
+  const hour = new Date().getHours();
+  let greeting = "Good Morning";
+  if(hour >= 12 && hour < 17){
+    greeting = "Good Afternoon";
+  } else if(hour >= 17 || hour < 5){
+    greeting = "Good Evening";
+  }
+  const el = document.getElementById('greetingText');
+  if(el) el.textContent = greeting;
+}
+updateGreeting();
+</script>
+</body>
+</html>
